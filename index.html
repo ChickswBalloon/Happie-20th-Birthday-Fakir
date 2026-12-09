@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Happy 20th Birthday, Fakir 🐥</title>
+  <title>Happie 20th Birthday, Dr. Mimansha Kuldeep 🎈🐥</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
@@ -127,24 +127,27 @@
 
     .hero h1 {
       font-family: 'Cormorant Garamond', serif;
-      font-size: clamp(3.1rem, 8vw, 5.6rem);
+      font-size: clamp(2.4rem, 7vw, 4.7rem);
       font-weight: 600;
-      line-height: 1.05;
+      line-height: 1.12;
+      letter-spacing: 0.02em;
       color: var(--ink);
-      margin-bottom: 18px;
+      margin-bottom: 20px;
     }
 
     .hero h1 span {
       display: block;
       font-style: italic;
       font-weight: 500;
+      font-size: clamp(2.1rem, 6vw, 4.1rem);
       color: var(--rose-ink);
+      margin-top: 6px;
     }
 
     .hero p {
       max-width: 520px;
       color: var(--muted);
-      font-size: 1.02rem;
+      font-size: 1rem;
       margin-bottom: 34px;
     }
 
@@ -172,14 +175,14 @@
     section {
       max-width: 1020px;
       margin: 0 auto;
-      padding: 80px 24px;
+      padding: 74px 24px;
       position: relative;
       z-index: 2;
     }
 
     .section-header {
       text-align: center;
-      margin-bottom: 46px;
+      margin-bottom: 42px;
     }
 
     .section-eyebrow {
@@ -204,16 +207,24 @@
       font-size: 0.95rem;
     }
 
-    /* 1. Favourite Things Flip Cards */
+    /* 1. Our Little Things Flip Cards (2x2 Balanced Grid) */
     .fav-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: 20px;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 22px;
+      max-width: 760px;
+      margin: 0 auto;
+    }
+
+    @media (max-width: 620px) {
+      .fav-grid {
+        grid-template-columns: 1fr;
+      }
     }
 
     .flip-card {
       background: transparent;
-      height: 230px;
+      height: 235px;
       perspective: 1000px;
       cursor: pointer;
     }
@@ -236,7 +247,7 @@
       inset: 0;
       backface-visibility: hidden;
       border-radius: 24px;
-      padding: 24px;
+      padding: 26px;
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -256,7 +267,7 @@
     }
 
     .fav-emoji {
-      font-size: 2.5rem;
+      font-size: 2.3rem;
       margin-bottom: 12px;
       background: var(--cream-soft);
       width: 68px;
@@ -268,13 +279,13 @@
 
     .fav-title {
       font-family: 'Cormorant Garamond', serif;
-      font-size: 1.45rem;
+      font-size: 1.55rem;
       font-weight: 600;
       margin-bottom: 4px;
     }
 
     .fav-tag {
-      font-size: 0.75rem;
+      font-size: 0.78rem;
       color: var(--muted);
     }
 
@@ -285,9 +296,9 @@
     }
 
     .flip-back p {
-      font-size: 0.92rem;
+      font-size: 0.94rem;
       color: var(--ink);
-      line-height: 1.6;
+      line-height: 1.65;
     }
 
     .flip-back span {
@@ -295,6 +306,41 @@
       font-size: 0.72rem;
       font-weight: 600;
       letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--rose-ink);
+    }
+
+    /* Best Friend Quote Card */
+    .quote-card {
+      max-width: 760px;
+      margin: 44px auto 0;
+      background: linear-gradient(135deg, #FFFDF9 0%, #FDF2F4 100%);
+      border: 1px solid var(--line);
+      border-radius: 28px;
+      padding: 40px 30px;
+      text-align: center;
+      box-shadow: 0 12px 32px rgba(142, 74, 90, 0.05);
+    }
+
+    .quote-mark {
+      font-size: 1.4rem;
+      color: var(--blush-deep);
+      margin-bottom: 12px;
+    }
+
+    .quote-text {
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-size: clamp(1.5rem, 3.6vw, 2.15rem);
+      line-height: 1.45;
+      color: var(--ink);
+      margin-bottom: 16px;
+    }
+
+    .quote-sub {
+      font-size: 0.74rem;
+      font-weight: 600;
+      letter-spacing: 0.14em;
       text-transform: uppercase;
       color: var(--rose-ink);
     }
@@ -614,14 +660,14 @@
 
   <!-- Subtle Floating Doodles -->
   <div class="doodle d1">🐥</div>
-  <div class="doodle d2">🌷</div>
+  <div class="doodle d2">🎈</div>
   <div class="doodle d3">✨</div>
-  <div class="doodle d4">🎀</div>
+  <div class="doodle d4">🫶🏻</div>
 
   <!-- Top Navigation -->
   <nav>
     <div class="nav-pill">
-      <a href="#favourites">Favourite Things</a>
+      <a href="#favourites">Our Little Things</a>
       <a href="#memories">Polaroids</a>
       <a href="#wish">Make a Wish</a>
     </div>
@@ -629,20 +675,28 @@
 
   <!-- Hero Section -->
   <header class="hero">
-    <div class="badge">Chapter Twenty • 🐥</div>
-    <h1>Happy Birthday, <span>Fakir</span></h1>
-    <p>A tiny corner of the internet filled with all your favourite things, sweet memories, and every wish I have for you as you turn 20.</p>
+    <div class="badge">Chapter Twenty • For Fakir 🎈</div>
+    <h1>HAPPIE BIRTHDAY <span>DR. MIMANSHA KULDEEP 🎈🐥</span></h1>
+    <p>A tiny, cozy corner of the internet made just for you—filled with our inside jokes, favourite rituals, and every wish I have for you as you step into 20.</p>
     <a href="#favourites" class="hero-btn">Unwrap your day ↓</a>
   </header>
 
-  <!-- Section 1: Favourite Things Cards -->
+  <!-- Section 1: Our Little Things & Inside Jokes -->
   <section id="favourites">
     <div class="section-header">
-      <div class="section-eyebrow">Curated Just For You</div>
-      <h2>All Your Favourite Things</h2>
-      <p>Tap any card to flip it open for a little birthday wish.</p>
+      <div class="section-eyebrow">Only We Understand</div>
+      <h2>Our Little Things</h2>
+      <p>Tap any card to flip it open for a birthday wish.</p>
     </div>
+
     <div class="fav-grid" id="favGrid"></div>
+
+    <!-- Cute Best-Friend Quote Card -->
+    <div class="quote-card">
+      <div class="quote-mark">✦</div>
+      <div class="quote-text">“If life ever gives me another chance to be your best friend again, I’d say yes without a single thought—every single time.”</div>
+      <div class="quote-sub">Always Your Best Friend • 🐥🫶🏻</div>
+    </div>
   </section>
 
   <!-- Section 2: Polaroid Corner -->
@@ -661,132 +715,4 @@
   <section id="wish">
     <div class="finale-box">
       <div class="section-eyebrow">Chapter 20 Begins</div>
-      <h2 style="font-family:'Cormorant Garamond',serif; font-size:clamp(2.1rem,5vw,3rem); margin-bottom:8px;">Make a Birthday Wish</h2>
-      <p style="color:var(--muted); font-size:0.95rem;">Close your eyes, think of your biggest wish for 20, and tap the candle.</p>
-
-      <div class="cake-stage" id="cakeStage" onclick="blowCandle()">
-        <div class="candle-wrap">
-          <div class="flame" id="flame"></div>
-          <div class="candle-stick"></div>
-        </div>
-        <div class="cake-top"></div>
-        <div class="cake-bottom"></div>
-        <div class="cake-plate"></div>
-      </div>
-
-      <div class="wish-hint" id="wishHint">Tap the flame to blow it out ✨</div>
-
-      <div class="envelope-area" id="envelopeArea">
-        <button class="envelope-btn" onclick="openLetter()">
-          <div class="wax-seal">🐥</div>
-          <div class="envelope-label">Open Your Birthday Letter</div>
-          <span style="font-size:0.75rem; color:var(--rose-ink);">Tap to break the seal</span>
-        </button>
-      </div>
-    </div>
-  </section>
-
-  <footer>
-    Made with love for Fakir's 20th 🐥🌷
-  </footer>
-
-  <!-- Birthday Letter Modal -->
-  <div class="modal-backdrop" id="letterModal" onclick="closeModalOnBackdrop(event, 'letterModal')">
-    <div class="letter-paper">
-      <button class="close-modal" onclick="closeModal('letterModal')">✕</button>
-      <div class="letter-date">Happy 20th Birthday</div>
-      <h3 id="letterHeading">Dearest Fakir 🐥,</h3>
-      <div class="letter-body" id="letterBody"></div>
-      <div class="letter-sign" id="letterSign">Forever cheering you on 🌷</div>
-    </div>
-  </div>
-
-  <!-- Polaroid Lightbox Modal -->
-  <div class="modal-backdrop" id="polaroidModal" onclick="closeModalOnBackdrop(event, 'polaroidModal')">
-    <div class="letter-paper" style="max-width:400px; text-align:center;">
-      <button class="close-modal" onclick="closeModal('polaroidModal')">✕</button>
-      <div class="polaroid-photo" id="modalPhoto" style="height:260px; border-radius:14px; margin-bottom:16px;"></div>
-      <div class="polaroid-caption" id="modalCaption" style="font-size:1.6rem;"></div>
-      <p id="modalNote" style="color:var(--muted); font-size:0.9rem; margin-top:8px;"></p>
-    </div>
-  </div>
-
-  <script>
-    // ==========================================
-    // 1. CUSTOMIZE FAKIR'S FAVOURITE THINGS HERE
-    // ==========================================
-    const FAVOURITE_THINGS = [
-      {
-        emoji: "🐥",
-        title: "Little Chicks",
-        tag: "Your signature vibe",
-        wish: "Wishing you a year full of softness, sunshine, and all the cute little things that make you smile instantly."
-      },
-      {
-        emoji: "🧋",
-        title: "Sweet Treats & Drinks",
-        tag: "Go-to comfort",
-        wish: "May your 20th year come with endless iced coffee runs, extra desserts, and never running out of your favourite snacks."
-      },
-      {
-        emoji: "🌷",
-        title: "Fresh Blooms",
-        tag: "Soft & aesthetic",
-        wish: "Here’s to blooming into your twenties with grace, confidence, and days as bright as fresh flowers."
-      },
-      {
-        emoji: "🎧",
-        title: "Comfort Playlists",
-        tag: "Late-night songs",
-        wish: "May every drive have the best songs, green traffic lights, and the passenger seat saved just for you."
-      },
-      {
-        emoji: "🛍️",
-        title: "Cute Shopping Days",
-        tag: "Retail therapy",
-        wish: "Wishing you closets full of outfits you love and spontaneous days out that turn into core memories."
-      },
-      {
-        emoji: "✨",
-        title: "Golden Hour",
-        tag: "Main character energy",
-        wish: "May 20 bring you peace, big dreams coming true, and moments that feel just like golden hour."
-      }
-    ];
-
-    // ==========================================
-    // 2. CUSTOMIZE POLAROID MEMORIES HERE
-    // (Add an image URL inside imageUrl: "photo1.jpg" if you upload photos)
-    // ==========================================
-    const POLAROIDS = [
-      {
-        emoji: "🐥",
-        imageUrl: "",
-        caption: "Favourite human 🐥",
-        note: "Always the brightest energy in every room."
-      },
-      {
-        emoji: "🌷",
-        imageUrl: "",
-        caption: "Core memories ✨",
-        note: "Laughing until we couldn't breathe."
-      },
-      {
-        emoji: "🍰",
-        imageUrl: "",
-        caption: "Sweetest days 🎀",
-        note: "Every ordinary day feels better with you around."
-      },
-      {
-        emoji: "🥂",
-        imageUrl: "",
-        caption: "Hello, Chapter 20!",
-        note: "So proud of everything you are becoming."
-      }
-    ];
-
-    // ==========================================
-    // 3. CUSTOMIZE YOUR BIRTHDAY LETTER HERE
-    // ==========================================
-    const BIRTHDAY_LETTER = {
-      heading: "Dearest Fakir
+      <h2 style="font-family:'Cormorant Garamond',serif; font-size:clamp(2.1rem,5vw,
