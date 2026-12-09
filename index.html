@@ -1,0 +1,1066 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Happy Birthday, Fakir 🐥 · Chapter 20</title>
+
+  <!-- Google Fonts: Cormorant Garamond, Plus Jakarta Sans, Caveat -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            cream: {
+              DEFAULT: '#FFFDF9',
+              soft: '#FAF5EE',
+              warm: '#F5EDE4',
+            },
+            blush: {
+              light: '#F9E8EC',
+              mid: '#ECC1CE',
+              deep: '#D98FA5',
+            },
+            charcoal: '#3A3236',
+            rosegray: '#8C747C',
+          },
+          fontFamily: {
+            serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+            sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+            hand: ['"Caveat"', 'cursive'],
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    /* ============================================================
+       BASE & DREAMY PAPER TEXTURE
+       ============================================================ */
+    body {
+      background-color: #FFFDF9;
+      color: #3A3236;
+      font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Subtle warm ambient blush glow in background */
+    .ambient-bg {
+      background-image:
+        radial-gradient(circle at 12% 10%, rgba(249, 232, 236, 0.65) 0%, transparent 40%),
+        radial-gradient(circle at 88% 22%, rgba(250, 245, 238, 0.9) 0%, transparent 45%),
+        radial-gradient(circle at 50% 85%, rgba(249, 232, 236, 0.55) 0%, transparent 50%);
+    }
+
+    /* ============================================================
+       FLOATING DOODLES ANIMATION
+       ============================================================ */
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px) rotate(0deg); }
+      50% { transform: translateY(-10px) rotate(4deg); }
+    }
+    @keyframes floatReverse {
+      0%, 100% { transform: translateY(0px) rotate(0deg); }
+      50% { transform: translateY(9px) rotate(-4deg); }
+    }
+    .float-slow { animation: floatSlow 6s ease-in-out infinite; }
+    .float-reverse { animation: floatReverse 7s ease-in-out infinite; }
+
+    /* ============================================================
+       SCROLL REVEAL
+       ============================================================ */
+    .reveal {
+      opacity: 0;
+      transform: translateY(22px);
+      transition: opacity 0.85s cubic-bezier(0.22, 1, 0.36, 1),
+                  transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ============================================================
+       3D FLIP CARDS (FAVOURITE THINGS)
+       ============================================================ */
+    .flip-perspective {
+      perspective: 1100px;
+    }
+    .flip-inner {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      transform-style: preserve-3d;
+      transition: transform 0.72s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .flip-card.is-flipped .flip-inner {
+      transform: rotateY(180deg);
+    }
+    .flip-face {
+      position: absolute;
+      inset: 0;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+    }
+    .flip-back {
+      transform: rotateY(180deg);
+    }
+
+    /* ============================================================
+       POLAROID CARDS
+       ============================================================ */
+    .polaroid-card {
+      transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+                  box-shadow 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+      box-shadow: 0 10px 30px -12px rgba(58, 50, 54, 0.12),
+                  0 2px 6px rgba(58, 50, 54, 0.05);
+    }
+    .polaroid-card:hover {
+      transform: rotate(0deg) translateY(-8px) scale(1.02) !important;
+      box-shadow: 0 22px 40px -14px rgba(217, 143, 165, 0.28),
+                  0 6px 16px rgba(58, 50, 54, 0.08);
+      z-index: 10;
+    }
+
+    /* ============================================================
+       BIRTHDAY CAKE CANDLE FLAME & SMOKE
+       ============================================================ */
+    @keyframes flicker {
+      0%, 100% { transform: scale(1) rotate(-1.5deg); opacity: 0.96; }
+      25% { transform: scale(1.05, 0.96) rotate(1.5deg); opacity: 1; }
+      50% { transform: scale(0.96, 1.04) rotate(-1deg); opacity: 0.92; }
+      75% { transform: scale(1.03, 0.98) rotate(1deg); opacity: 1; }
+    }
+    @keyframes glowPulse {
+      0%, 100% { opacity: 0.45; transform: scale(1); }
+      50% { opacity: 0.75; transform: scale(1.12); }
+    }
+    .candle-flame {
+      transform-origin: 110px 66px;
+      animation: flicker 1.6s ease-in-out infinite;
+      transition: opacity 0.35s ease, transform 0.35s ease;
+    }
+    .candle-glow {
+      transform-origin: 110px 58px;
+      animation: glowPulse 2.2s ease-in-out infinite;
+      transition: opacity 0.4s ease;
+    }
+    .candle-blown .candle-flame,
+    .candle-blown .candle-glow {
+      opacity: 0 !important;
+      transform: scale(0.2);
+      animation: none;
+    }
+
+    @keyframes smokeRise {
+      0% { opacity: 0; transform: translateY(0) scale(0.6); }
+      25% { opacity: 0.7; }
+      100% { opacity: 0; transform: translateY(-34px) translateX(6px) scale(1.5); }
+    }
+    .smoke-puff {
+      opacity: 0;
+    }
+    .candle-blown .smoke-puff-1 {
+      animation: smokeRise 1.6s ease-out forwards;
+    }
+    .candle-blown .smoke-puff-2 {
+      animation: smokeRise 1.9s ease-out 0.18s forwards;
+    }
+
+    /* ============================================================
+       WAX-SEALED ENVELOPE & LETTER REVEAL
+       ============================================================ */
+    .envelope-flap {
+      transform-origin: top center;
+      transition: transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .envelope-open .envelope-flap {
+      transform: rotateX(180deg);
+    }
+    .wax-seal {
+      transition: transform 0.4s ease, opacity 0.4s ease;
+    }
+    .envelope-open .wax-seal {
+      opacity: 0;
+      transform: scale(0.5);
+    }
+
+    .letter-paper {
+      max-height: 0;
+      opacity: 0;
+      overflow: hidden;
+      transform: translateY(-16px);
+      transition: max-height 1s cubic-bezier(0.22, 1, 0.36, 1),
+                  opacity 0.8s ease 0.2s,
+                  transform 0.8s cubic-bezier(0.22, 1, 0.36, 1) 0.2s;
+    }
+    .letter-paper.is-open {
+      max-height: 1600px;
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ============================================================
+       CLICK SPARKLE TRAIL
+       ============================================================ */
+    @keyframes sparklePop {
+      0% { opacity: 0.95; transform: translate(-50%, -50%) scale(0.4) rotate(0deg); }
+      100% { opacity: 0; transform: translate(calc(-50% + var(--tx)), calc(-50% + var(--ty))) scale(1.1) rotate(45deg); }
+    }
+    .click-sparkle {
+      position: fixed;
+      pointer-events: none;
+      z-index: 9999;
+      animation: sparklePop 0.75s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+  </style>
+</head>
+
+<body class="ambient-bg min-h-screen selection:bg-blush-light selection:text-charcoal">
+
+  <!-- Full-screen Canvas for Pastel Confetti -->
+  <canvas id="confettiCanvas" class="fixed inset-0 pointer-events-none z-50"></canvas>
+
+  <!-- ============================================================
+       1. MINIMAL FLOATING TOP PILL NAVIGATION
+       ============================================================ -->
+  <header class="fixed top-4 left-0 right-0 z-40 flex justify-center px-4">
+    <nav
+      aria-label="Primary Navigation"
+      class="flex items-center gap-1 sm:gap-2 px-3 py-2 rounded-full bg-cream/80 backdrop-blur-md border border-blush-mid/40 shadow-[0_8px_24px_-10px_rgba(58,50,54,0.1)]"
+    >
+      <a
+        href="#hero"
+        class="px-3 py-1.5 rounded-full text-xs sm:text-sm font-medium text-charcoal hover:bg-blush-light/70 transition-colors"
+      >
+        🐥
+      </a>
+      <span class="w-1 h-1 rounded-full bg-blush-mid"></span>
+      <a
+        href="#favourites"
+        class="px-3 py-1.5 rounded-full text-xs sm:text-sm text-rosegray hover:text-charcoal hover:bg-blush-light/60 transition-colors"
+      >
+        Favourites
+      </a>
+      <a
+        href="#polaroids"
+        class="px-3 py-1.5 rounded-full text-xs sm:text-sm text-rosegray hover:text-charcoal hover:bg-blush-light/60 transition-colors"
+      >
+        Polaroids
+      </a>
+      <a
+        href="#wish"
+        class="px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-medium bg-blush-light/90 text-charcoal hover:bg-blush-mid/70 transition-colors"
+      >
+        Make a Wish
+      </a>
+    </nav>
+  </header>
+
+  <main>
+    <!-- ============================================================
+         2. MINIMALIST HERO OPENING
+         ============================================================ -->
+    <section
+      id="hero"
+      class="relative min-h-[94vh] flex flex-col items-center justify-center text-center px-6 pt-28 pb-16 overflow-hidden"
+    >
+      <!-- Subtle Floating Pastel Icons around the margins -->
+      <div aria-hidden="true" class="pointer-events-none select-none">
+        <span class="float-slow absolute top-[18%] left-[8%] sm:left-[14%] text-xl sm:text-2xl opacity-75">✨</span>
+        <span class="float-reverse absolute top-[24%] right-[9%] sm:right-[15%] text-xl sm:text-2xl opacity-75">🌸</span>
+        <span class="float-slow absolute bottom-[24%] left-[10%] sm:left-[16%] text-lg sm:text-xl opacity-70" style="animation-delay: 1.2s;">🎀</span>
+        <span class="float-reverse absolute bottom-[22%] right-[10%] sm:right-[17%] text-xl sm:text-2xl opacity-75" style="animation-delay: 0.7s;">🐥</span>
+        <span class="float-slow hidden sm:block absolute top-[52%] left-[7%] text-lg opacity-60" style="animation-delay: 2s;">🤍</span>
+        <span class="float-reverse hidden sm:block absolute top-[48%] right-[8%] text-lg opacity-60" style="animation-delay: 1.5s;">🌷</span>
+      </div>
+
+      <!-- Hero Content -->
+      <div class="relative z-10 max-w-2xl mx-auto flex flex-col items-center">
+        <span
+          class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-blush-light/90 border border-blush-mid/40 text-[11px] sm:text-xs tracking-[0.2em] uppercase text-rosegray font-medium mb-7"
+        >
+          Chapter 20 · A Little Corner For You
+        </span>
+
+        <h1 class="font-serif text-5xl sm:text-7xl md:text-[5.25rem] leading-[1.06] font-normal text-charcoal tracking-tight">
+          Happy Birthday,<br />
+          <span class="italic text-blush-deep">Fakir</span> <span class="not-italic">🐥</span>
+        </h1>
+
+        <p class="mt-6 max-w-md text-sm sm:text-base text-rosegray leading-relaxed font-light">
+          Welcome to your twenties—a soft little space filled with your favourite things, sweet memories, and every wish I’m sending your way today.
+        </p>
+
+        <a
+          href="#favourites"
+          class="mt-10 inline-flex items-center gap-2.5 px-7 py-3.5 rounded-full bg-charcoal text-cream text-sm font-medium tracking-wide hover:bg-blush-deep transition-all duration-300 shadow-[0_10px_25px_-10px_rgba(58,50,54,0.35)] hover:-translate-y-0.5"
+        >
+          <span>unwrap your day</span>
+          <span aria-hidden="true">↓</span>
+        </a>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         3. FAVOURITE THINGS CARDS (TAP FOR A WISH)
+         ============================================================ -->
+    <section id="favourites" class="py-20 sm:py-28 px-5 sm:px-8 max-w-6xl mx-auto">
+      <div class="reveal text-center max-w-xl mx-auto mb-12 sm:mb-16">
+        <p class="text-[11px] tracking-[0.22em] uppercase text-rosegray mb-3">
+          01 · Little Things You Love
+        </p>
+        <h2 class="font-serif text-4xl sm:text-5xl text-charcoal font-normal">
+          All Your Favourite Things
+        </h2>
+        <p class="mt-3 text-sm sm:text-base text-rosegray font-light">
+          Tap each card to flip it over and unwrap a birthday wish tucked inside.
+        </p>
+
+        <!-- Minimal Progress Indicator -->
+        <div class="mt-6 inline-flex items-center gap-2.5 px-4 py-2 rounded-full bg-cream-soft border border-blush-mid/40">
+          <span id="wishProgressDot" class="w-2 h-2 rounded-full bg-blush-mid transition-colors"></span>
+          <span id="wishProgressText" class="text-xs font-medium text-rosegray">
+            0 of 8 wishes unwrapped
+          </span>
+        </div>
+      </div>
+
+      <!-- Cards Grid (populated via JS from FAVOURITE_THINGS) -->
+      <div
+        id="favouritesGrid"
+        class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 sm:gap-6"
+      ></div>
+    </section>
+
+    <!-- ============================================================
+         4. MINIMALIST POLAROID CORNER ("LITTLE MOMENTS")
+         ============================================================ -->
+    <section id="polaroids" class="py-20 sm:py-28 px-5 sm:px-8 bg-cream-soft/75 border-y border-blush-mid/25">
+      <div class="max-w-6xl mx-auto">
+        <div class="reveal text-center max-w-xl mx-auto mb-14 sm:mb-18">
+          <p class="text-[11px] tracking-[0.22em] uppercase text-rosegray mb-3">
+            02 · Kept In Soft Light
+          </p>
+          <h2 class="font-serif text-4xl sm:text-5xl text-charcoal font-normal">
+            Little Moments
+          </h2>
+          <p class="mt-3 text-sm sm:text-base text-rosegray font-light">
+            A few favourite snapshots to hold onto. Tap any Polaroid to view it up close.
+          </p>
+        </div>
+
+        <!-- Polaroids Grid (populated via JS from POLAROIDS) -->
+        <div
+          id="polaroidsGrid"
+          class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8 sm:gap-10 max-w-5xl mx-auto"
+        ></div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         5. FINALE — BLOW-OUT CANDLE + WAX-SEALED LETTER ENVELOPE
+         ============================================================ -->
+    <section id="wish" class="py-24 sm:py-32 px-5 sm:px-8 max-w-3xl mx-auto text-center">
+      <div class="reveal">
+        <p class="text-[11px] tracking-[0.22em] uppercase text-rosegray mb-3">
+          03 · The Finale
+        </p>
+        <h2 class="font-serif text-4xl sm:text-5xl text-charcoal font-normal">
+          Make a Birthday Wish
+        </h2>
+        <p id="candlePrompt" class="mt-3 text-sm sm:text-base text-rosegray font-light transition-all">
+          Close your eyes, make a wish, and tap the candle
+        </p>
+      </div>
+
+      <!-- Minimalist Pastel SVG Birthday Cake -->
+      <div class="reveal mt-10 flex flex-col items-center">
+        <button
+          id="cakeButton"
+          type="button"
+          aria-label="Blow out the birthday candle"
+          class="group relative focus:outline-none cursor-pointer p-3 rounded-3xl transition-transform duration-300 hover:scale-[1.03] active:scale-[0.98]"
+        >
+          <svg
+            id="cakeSvg"
+            viewBox="0 0 220 215"
+            class="w-56 sm:w-64 h-auto drop-shadow-[0_14px_24px_rgba(217,143,165,0.18)]"
+            fill="none"
+            xmlns="http://www.w3.org/2000/svg"
+          >
+            <!-- Soft Flame Glow -->
+            <circle class="candle-glow" cx="110" cy="54" r="24" fill="#FBE5B8" opacity="0.55" />
+
+            <!-- Smoke Puffs (shown after blowing out) -->
+            <circle class="smoke-puff smoke-puff-1" cx="110" cy="60" r="6" fill="#E6DCE0" />
+            <circle class="smoke-puff smoke-puff-2" cx="114" cy="52" r="8" fill="#EFE7EA" />
+
+            <!-- Candle Flame -->
+            <g class="candle-flame">
+              <path
+                d="M110 34C110 34 120 48 120 56C120 61.5 115.5 66 110 66C104.5 66 100 61.5 100 56C100 48 110 34 110 34Z"
+                fill="#F7C77E"
+              />
+              <path
+                d="M110 44C110 44 115 52 115 57C115 60 112.8 62.5 110 62.5C107.2 62.5 105 60 105 57C105 52 110 44 110 44Z"
+                fill="#FFF4D6"
+              />
+            </g>
+
+            <!-- Candle Wick -->
+            <line x1="110" y1="66" x2="110" y2="73" stroke="#6E5D64" stroke-width="2" stroke-linecap="round" />
+
+            <!-- Candle Stick -->
+            <rect x="103" y="73" width="14" height="36" rx="5" fill="#F9E8EC" stroke="#ECC1CE" stroke-width="1.5" />
+            <!-- Cute diagonal stripes on candle -->
+            <path d="M104 83L116 78M104 93L116 88M104 103L116 98" stroke="#D98FA5" stroke-width="1.5" stroke-linecap="round" opacity="0.7" />
+
+            <!-- Cake Plate -->
+            <ellipse cx="110" cy="186" rx="84" ry="12" fill="#FAF5EE" stroke="#ECC1CE" stroke-width="1.5" />
+            <ellipse cx="110" cy="184" rx="68" ry="7" fill="#FFFDF9" />
+
+            <!-- Cake Base (Cream Frosting) -->
+            <rect x="44" y="114" width="132" height="68" rx="18" fill="#FFFDF9" stroke="#ECC1CE" stroke-width="1.8" />
+
+            <!-- Blush Pink Drip Frosting -->
+            <path
+              d="M44 130C44 119 53 112 64 112H156C167 112 176 119 176 130V136C176 141 171 144 167 141C163 138 159 144 156 148C153 152 146 151 144 145C142 139 135 137 131 142C127 147 121 153 115 151C109 149 107 141 101 141C95 141 92 149 86 149C80 149 77 142 72 140C67 138 62 144 57 144C51 144 44 140 44 134V130Z"
+              fill="#F9E8EC"
+              stroke="#ECC1CE"
+              stroke-width="1.6"
+            />
+
+            <!-- Tiny Hearts & Sprinkles on Cake -->
+            <path d="M74 163C74 161 77 160 78 162C79 160 82 161 82 163C82 166 78 168 78 168C78 168 74 166 74 163Z" fill="#D98FA5" />
+            <path d="M106 165C106 163 109 162 110 164C111 162 114 163 114 165C114 168 110 170 110 170C110 170 106 168 106 165Z" fill="#D98FA5" />
+            <path d="M138 163C138 161 141 160 142 162C143 160 146 161 146 163C146 166 142 168 142 168C142 168 138 166 138 163Z" fill="#D98FA5" />
+
+            <!-- Tiny Blush Dots -->
+            <circle cx="62" cy="126" r="2.2" fill="#D98FA5" opacity="0.6" />
+            <circle cx="92" cy="122" r="2.2" fill="#D98FA5" opacity="0.6" />
+            <circle cx="128" cy="123" r="2.2" fill="#D98FA5" opacity="0.6" />
+            <circle cx="155" cy="127" r="2.2" fill="#D98FA5" opacity="0.6" />
+          </svg>
+        </button>
+
+        <!-- Post-wish status + Subtle Re-light Button -->
+        <div id="wishMessageWrap" class="hidden mt-3 flex flex-col items-center gap-2">
+          <p class="font-serif italic text-2xl sm:text-3xl text-blush-deep">
+            Your wish is out in the universe ✨
+          </p>
+          <button
+            id="relightBtn"
+            type="button"
+            class="text-xs text-rosegray hover:text-charcoal underline underline-offset-4 transition-colors cursor-pointer"
+          >
+            re-light candle
+          </button>
+        </div>
+      </div>
+
+      <!-- Wax-Sealed Envelope (Revealed after blowing out candle) -->
+      <div id="envelopeSection" class="hidden mt-12 transition-all duration-700">
+        <p id="envelopeHint" class="text-xs tracking-[0.18em] uppercase text-rosegray mb-5">
+          Tap the wax seal to open your letter
+        </p>
+
+        <!-- Envelope Interactive Container -->
+        <div class="max-w-md mx-auto">
+          <button
+            id="envelopeBtn"
+            type="button"
+            aria-label="Open birthday letter envelope"
+            class="relative w-full h-52 sm:h-56 rounded-2xl bg-cream-soft border border-blush-mid/60 shadow-[0_14px_34px_-14px_rgba(58,50,54,0.14)] overflow-hidden cursor-pointer focus:outline-none group transition-transform duration-300 hover:-translate-y-1"
+          >
+            <!-- Envelope Back Pocket Lines -->
+            <svg
+              class="absolute inset-0 w-full h-full pointer-events-none"
+              viewBox="0 0 400 220"
+              preserveAspectRatio="none"
+            >
+              <!-- Bottom triangle fold -->
+              <path d="M0 220 L200 105 L400 220 Z" fill="#FFFDF9" stroke="#ECC1CE" stroke-width="1.2" />
+              <!-- Left & Right subtle folds -->
+              <path d="M0 0 L155 110 L0 220 Z" fill="#FAF5EE" stroke="#ECC1CE" stroke-width="1" />
+              <path d="M400 0 L245 110 L400 220 Z" fill="#FAF5EE" stroke="#ECC1CE" stroke-width="1" />
+            </svg>
+
+            <!-- Top Animated Flap -->
+            <div class="envelope-flap absolute top-0 left-0 right-0 h-32 z-10 pointer-events-none">
+              <svg viewBox="0 0 400 130" preserveAspectRatio="none" class="w-full h-full drop-shadow-sm">
+                <path d="M0 0 L200 124 L400 0 Z" fill="#F9E8EC" stroke="#ECC1CE" stroke-width="1.4" />
+              </svg>
+            </div>
+
+            <!-- Tiny Blush Heart Wax Seal -->
+            <div
+              class="wax-seal absolute top-[46%] left-1/2 -translate-x-1/2 -translate-y-1/2 z-20 w-12 h-12 rounded-full bg-blush-deep text-cream flex items-center justify-center shadow-[0_6px_16px_rgba(217,143,165,0.45)] border-2 border-blush-light group-hover:scale-110 transition-transform"
+            >
+              <span class="text-base leading-none">🤍</span>
+            </div>
+          </button>
+
+          <!-- Stationery Birthday Letter (slides out smoothly) -->
+          <article
+            id="letterPaper"
+            class="letter-paper mt-6 text-left rounded-2xl bg-cream border border-blush-mid/50 p-7 sm:p-10 shadow-[0_18px_40px_-16px_rgba(58,50,54,0.12)]"
+          >
+            <div class="flex items-center justify-between border-b border-blush-light pb-4 mb-6">
+              <span class="text-[11px] tracking-[0.2em] uppercase text-rosegray">
+                For Your 20th Year
+              </span>
+              <span class="text-sm">🐥 🎀</span>
+            </div>
+
+            <h3 id="letterGreeting" class="font-serif italic text-2xl sm:text-3xl text-charcoal mb-5"></h3>
+            <div id="letterBody" class="space-y-4 text-sm sm:text-[15px] leading-relaxed text-charcoal/90 font-light"></div>
+
+            <div class="mt-8 pt-5 border-t border-blush-light flex flex-col items-end">
+              <p id="letterSignoff" class="text-xs text-rosegray"></p>
+              <p id="letterSignature" class="font-hand text-3xl text-blush-deep mt-1"></p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ============================================================
+       6. MINIMAL FOOTER
+       ============================================================ -->
+  <footer class="py-12 px-6 text-center border-t border-blush-mid/25 bg-cream">
+    <p class="text-xs sm:text-sm text-rosegray font-light tracking-wide">
+      made with lots of love, just for <span class="font-medium text-charcoal">Fakir 🐥</span>
+    </p>
+  </footer>
+
+  <!-- ============================================================
+       POLAROID LIGHTBOX MODAL
+       ============================================================ -->
+  <div
+    id="polaroidModal"
+    role="dialog"
+    aria-modal="true"
+    aria-hidden="true"
+    class="fixed inset-0 z-50 hidden items-center justify-center p-5 bg-charcoal/40 backdrop-blur-sm transition-opacity"
+  >
+    <div
+      class="relative w-full max-w-md bg-cream rounded-2xl p-4 sm:p-5 shadow-2xl border border-blush-mid/40 animate-[fadeIn_0.25s_ease]"
+    >
+      <button
+        id="closeModalBtn"
+        type="button"
+        aria-label="Close Polaroid view"
+        class="absolute -top-3 -right-3 w-9 h-9 rounded-full bg-cream border border-blush-mid/60 text-charcoal flex items-center justify-center shadow-md hover:bg-blush-light transition-colors cursor-pointer"
+      >
+        ✕
+      </button>
+
+      <div id="modalImageWrap" class="w-full aspect-[4/4.2] rounded-xl overflow-hidden bg-cream-soft"></div>
+
+      <div class="mt-4 px-1 flex items-baseline justify-between gap-3">
+        <p id="modalCaption" class="font-hand text-2xl sm:text-3xl text-charcoal leading-snug"></p>
+        <span id="modalDate" class="text-[11px] uppercase tracking-widest text-rosegray shrink-0"></span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============================================================
+       JAVASCRIPT — EASY-TO-EDIT CONFIG + INTERACTIONS
+       ============================================================ -->
+  <script>
+    /* ============================================================
+       ✨ EASY-TO-EDIT CONFIGURATION
+       Swap in Fakir's exact favourite things, photo URLs, and letter!
+       ============================================================ */
+
+    const FAVOURITE_THINGS = [
+      {
+        icon: '🐥',
+        title: 'Little Chick',
+        subtitle: 'your cutest vibe',
+        wish: 'May your 20th year stay just as warm, bright, and effortlessly adorable as you are, Fakir.',
+      },
+      {
+        icon: '🧋',
+        title: 'Sweet Sips',
+        subtitle: 'your go-to drink',
+        wish: 'Wishing you endless iced coffees, sweet sips, and slow cafe mornings that feel like a hug.',
+      },
+      {
+        icon: '🌸',
+        title: 'Soft Flowers',
+        subtitle: 'petals & pastels',
+        wish: 'May your twenties bloom softly—with fresh flowers on your table and beauty in every ordinary day.',
+      },
+      {
+        icon: '🎧',
+        title: 'Late-Night Playlists',
+        subtitle: 'comfort songs',
+        wish: 'Here’s to songs that hit just right, windows-down drives, and melodies that feel like home.',
+      },
+      {
+        icon: '🧁',
+        title: 'Sweet Treats',
+        subtitle: 'little cravings',
+        wish: 'May life always hand you the sweetest bite, the extra frosting, and reasons to celebrate.',
+      },
+      {
+        icon: '🌅',
+        title: 'Golden Hour',
+        subtitle: 'warm skies',
+        wish: 'Wishing you soft pink sunsets, peaceful evenings, and light that always finds your smile.',
+      },
+      {
+        icon: '🍿',
+        title: 'Comfort Shows',
+        subtitle: 'cozy nights in',
+        wish: 'May you always have cozy blankets, your favourite episodes queued up, and zero stress.',
+      },
+      {
+        icon: '✨',
+        title: 'Little Adventures',
+        subtitle: 'chapter 20',
+        wish: 'To new places, spontaneous laughs, and a brand-new decade full of stories we’ll tell forever.',
+      },
+    ];
+
+    // Add a real photo link to `imageUrl` (e.g. "photos/pic1.jpg" or an https URL).
+    // If left empty "", a dreamy minimalist pastel illustration is shown automatically.
+    const POLAROIDS = [
+      {
+        imageUrl: '',
+        caption: 'golden hour & endless laughs',
+        date: 'Chapter 19',
+        tilt: '-2deg',
+        artTheme: 'sunset',
+      },
+      {
+        imageUrl: '',
+        caption: 'our favourite sweet-treat run',
+        date: 'Sweet Day',
+        tilt: '1.8deg',
+        artTheme: 'flowers',
+      },
+      {
+        imageUrl: '',
+        caption: 'little moments I never want to forget',
+        date: 'Always',
+        tilt: '-1.5deg',
+        artTheme: 'hearts',
+      },
+      {
+        imageUrl: '',
+        caption: 'soft skies & main-character energy',
+        date: 'Memories',
+        tilt: '2deg',
+        artTheme: 'clouds',
+      },
+      {
+        imageUrl: '',
+        caption: 'two best friends, one braincell',
+        date: 'Forever',
+        tilt: '-1.8deg',
+        artTheme: 'stars',
+      },
+      {
+        imageUrl: '',
+        caption: 'cheers to turning twenty 🐥',
+        date: 'Chapter 20',
+        tilt: '1.4deg',
+        artTheme: 'cake',
+      },
+    ];
+
+    const BIRTHDAY_LETTER = {
+      greeting: 'Dearest Fakir 🐥,',
+      paragraphs: [
+        'Happy 20th Birthday! I wanted to make you a quiet, cute little corner of the internet filled with soft colours and the little things that remind me of you.',
+        'Thank you for being the kind of best friend who makes ordinary days feel lighter, funnier, and infinitely warmer. Watching you step into your twenties is such a gift, and I’m so lucky I get to cheer you on through every chapter.',
+        'I hope this new year brings you gentle mornings, big dreams coming true, endless reasons to laugh, and all the love you so effortlessly give to everyone around you.',
+      ],
+      signoff: 'Always in your corner,',
+      signature: 'Your Best Friend 🤍',
+    };
+
+    /* ============================================================
+       1. RENDER FAVOURITE THINGS 3D FLIP CARDS
+       ============================================================ */
+    const favouritesGrid = document.getElementById('favouritesGrid');
+    const wishProgressText = document.getElementById('wishProgressText');
+    const wishProgressDot = document.getElementById('wishProgressDot');
+    const unwrappedSet = new Set();
+
+    function updateWishProgress() {
+      const count = unwrappedSet.size;
+      const total = FAVOURITE_THINGS.length;
+      if (count === total) {
+        wishProgressText.textContent = `All ${total} wishes unwrapped ✨`;
+        wishProgressDot.classList.remove('bg-blush-mid');
+        wishProgressDot.classList.add('bg-blush-deep');
+        launchConfetti(45); // Soft mini celebration!
+      } else {
+        wishProgressText.textContent = `${count} of ${total} wishes unwrapped`;
+      }
+    }
+
+    FAVOURITE_THINGS.forEach((item, index) => {
+      const card = document.createElement('button');
+      card.type = 'button';
+      card.className =
+        'flip-card flip-perspective reveal w-full h-56 sm:h-60 text-left focus:outline-none cursor-pointer group';
+      card.setAttribute('aria-label', `Flip card for ${item.title}`);
+
+      card.innerHTML = `
+        <div class="flip-inner rounded-2xl">
+          <!-- Front Face -->
+          <div class="flip-face rounded-2xl bg-cream border border-blush-mid/45 p-6 flex flex-col items-center justify-center text-center shadow-[0_10px_28px_-14px_rgba(58,50,54,0.1)] group-hover:border-blush-deep/60 group-hover:-translate-y-1 transition-all duration-300">
+            <span class="w-14 h-14 rounded-2xl bg-blush-light/80 flex items-center justify-center text-2xl mb-4 group-hover:scale-110 transition-transform duration-300">
+              ${item.icon}
+            </span>
+            <h3 class="font-serif text-2xl text-charcoal font-medium">${item.title}</h3>
+            <p class="mt-1 text-xs text-rosegray font-light">${item.subtitle}</p>
+            <span class="mt-4 text-[10px] tracking-[0.18em] uppercase text-blush-deep/80">
+              tap for wish ↻
+            </span>
+          </div>
+
+          <!-- Back Face (Blush Pink Wish) -->
+          <div class="flip-face flip-back rounded-2xl bg-blush-light border border-blush-mid/70 p-6 flex flex-col items-center justify-center text-center shadow-[0_12px_28px_-12px_rgba(217,143,165,0.28)]">
+            <span class="text-lg mb-2">${item.icon}</span>
+            <p class="font-serif italic text-lg sm:text-[19px] leading-snug text-charcoal">
+              “${item.wish}”
+            </p>
+            <span class="mt-4 text-[10px] tracking-[0.18em] uppercase text-rosegray">
+              wish #0${index + 1}
+            </span>
+          </div>
+        </div>
+      `;
+
+      card.addEventListener('click', () => {
+        card.classList.toggle('is-flipped');
+        if (!unwrappedSet.has(index)) {
+          unwrappedSet.add(index);
+          updateWishProgress();
+        }
+      });
+
+      favouritesGrid.appendChild(card);
+    });
+
+    /* ============================================================
+       2. RENDER MINIMALIST POLAROIDS + LIGHTBOX
+       ============================================================ */
+    const polaroidsGrid = document.getElementById('polaroidsGrid');
+    const polaroidModal = document.getElementById('polaroidModal');
+    const modalImageWrap = document.getElementById('modalImageWrap');
+    const modalCaption = document.getElementById('modalCaption');
+    const modalDate = document.getElementById('modalDate');
+    const closeModalBtn = document.getElementById('closeModalBtn');
+
+    function getPastelIllustration(theme) {
+      const svgs = {
+        sunset: `
+          <svg viewBox="0 0 300 300" class="w-full h-full" xmlns="http://www.w3.org/2000/svg">
+            <rect width="300" height="300" fill="#FAF5EE"/>
+            <circle cx="150" cy="145" r="56" fill="#F9E8EC"/>
+            <circle cx="150" cy="145" r="36" fill="#ECC1CE" opacity="0.65"/>
+            <path d="M0 215 Q75 190 150 210 T300 205 V300 H0 Z" fill="#F9E8EC"/>
+            <path d="M0 245 Q90 225 180 245 T300 240 V300 H0 Z" fill="#ECC1CE" opacity="0.45"/>
+          </svg>`,
+        flowers: `
+          <svg viewBox="0 0 300 300" class="w-full h-full" xmlns="http://www.w3.org/2000/svg">
+            <rect width="300" height="300" fill="#FDF8F5"/>
+            <circle cx="150" cy="120" r="26" fill="#F9E8EC"/>
+            <circle cx="122" cy="140" r="26" fill="#F9E8EC"/>
+            <circle cx="178" cy="140" r="26" fill="#F9E8EC"/>
+            <circle cx="132" cy="170" r="26" fill="#F9E8EC"/>
+            <circle cx="168" cy="170" r="26" fill="#F9E8EC"/>
+            <circle cx="150" cy="148" r="18" fill="#F7DFB0"/>
+          </svg>`,
+        hearts: `
+          <svg viewBox="0 0 300 300" class="w-full h-full" xmlns="http://www.w3.org/2000/svg">
+            <rect width="300" height="300" fill="#FAF5EE"/>
+            <path d="M150 198 C150 198 92 162 92 122 C92 102 108 88 126 88 C138 88 146 95 150 103 C154 95 162 88 174 88 C192 88 208 102 208 122 C208 162 150 198 150 198 Z" fill="#ECC1CE" opacity="0.75"/>
+            <circle cx="215" cy="90" r="8" fill="#F9E8EC"/>
+            <circle cx="85" cy="195" r="10" fill="#F9E8EC"/>
+          </svg>`,
+        clouds: `
+          <svg viewBox="0 0 300 300" class="w-full h-full" xmlns="http://www.w3.org/2000/svg">
+            <rect width="300" height="300" fill="#F9EEF1"/>
+            <circle cx="115" cy="155" r="34" fill="#FFFDF9"/>
+            <circle cx="155" cy="140" r="42" fill="#FFFDF9"/>
+            <circle cx="195" cy="158" r="30" fill="#FFFDF9"/>
+            <rect x="112" y="152" width="84" height="36" fill="#FFFDF9"/>
+          </svg>`,
+        stars: `
+          <svg viewBox="0 0 300 300" class="w-full h-full" xmlns="http://www.w3.org/2000/svg">
+            <rect width="300" height="300" fill="#FAF5EE"/>
+            <path d="M150 86 L160 132 L206 142 L160 152 L150 198 L140 152 L94 142 L140 132 Z" fill="#ECC1CE" opacity="0.8"/>
+            <circle cx="96" cy="96" r="6" fill="#D98FA5" opacity="0.45"/>
+            <circle cx="208" cy="196" r="8" fill="#D98FA5" opacity="0.45"/>
+          </svg>`,
+        cake: `
+          <svg viewBox="0 0 300 300" class="w-full h-full" xmlns="http://www.w3.org/2000/svg">
+            <rect width="300" height="300" fill="#FDF7F4"/>
+            <rect x="92" y="145" width="116" height="62" rx="14" fill="#F9E8EC" stroke="#ECC1CE" stroke-width="2"/>
+            <rect x="144" y="108" width="12" height="37" rx="4" fill="#ECC1CE"/>
+            <circle cx="150" cy="96" r="9" fill="#F7C77E"/>
+          </svg>`,
+      };
+      return svgs[theme] || svgs.sunset;
+    }
+
+    function createPolaroidVisual(item) {
+      if (item.imageUrl && item.imageUrl.trim() !== '') {
+        return `<img src="${item.imageUrl}" alt="${item.caption}" class="w-full h-full object-cover" onerror="this.outerHTML = \`${getPastelIllustration(item.artTheme).replace(/`/g, '')}\`" />`;
+      }
+      return getPastelIllustration(item.artTheme);
+    }
+
+    function openPolaroidModal(item) {
+      modalImageWrap.innerHTML = createPolaroidVisual(item);
+      modalCaption.textContent = item.caption;
+      modalDate.textContent = item.date;
+      polaroidModal.classList.remove('hidden');
+      polaroidModal.classList.add('flex');
+      polaroidModal.setAttribute('aria-hidden', 'false');
+    }
+
+    function closePolaroidModal() {
+      polaroidModal.classList.add('hidden');
+      polaroidModal.classList.remove('flex');
+      polaroidModal.setAttribute('aria-hidden', 'true');
+    }
+
+    closeModalBtn.addEventListener('click', closePolaroidModal);
+    polaroidModal.addEventListener('click', (e) => {
+      if (e.target === polaroidModal) closePolaroidModal();
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') closePolaroidModal();
+    });
+
+    POLAROIDS.forEach((item) => {
+      const card = document.createElement('button');
+      card.type = 'button';
+      card.className =
+        'polaroid-card reveal bg-cream p-3.5 pb-5 rounded-xl border border-blush-mid/30 text-left cursor-pointer focus:outline-none';
+      card.style.transform = `rotate(${item.tilt})`;
+
+      card.innerHTML = `
+        <div class="w-full aspect-[4/4.1] rounded-lg overflow-hidden bg-cream-soft">
+          ${createPolaroidVisual(item)}
+        </div>
+        <div class="mt-3.5 px-1 flex items-baseline justify-between gap-2">
+          <p class="font-hand text-2xl text-charcoal leading-tight">${item.caption}</p>
+          <span class="text-[10px] uppercase tracking-widest text-rosegray shrink-0">${item.date}</span>
+        </div>
+      `;
+
+      card.addEventListener('click', () => openPolaroidModal(item));
+      polaroidsGrid.appendChild(card);
+    });
+
+    /* ============================================================
+       3. POPULATE BIRTHDAY LETTER
+       ============================================================ */
+    document.getElementById('letterGreeting').textContent = BIRTHDAY_LETTER.greeting;
+    document.getElementById('letterBody').innerHTML = BIRTHDAY_LETTER.paragraphs
+      .map((p) => `<p>${p}</p>`)
+      .join('');
+    document.getElementById('letterSignoff').textContent = BIRTHDAY_LETTER.signoff;
+    document.getElementById('letterSignature').textContent = BIRTHDAY_LETTER.signature;
+
+    /* ============================================================
+       4. INTERACTIVE CANDLE + WAX-SEALED ENVELOPE
+       ============================================================ */
+    const cakeButton = document.getElementById('cakeButton');
+    const cakeSvg = document.getElementById('cakeSvg');
+    const candlePrompt = document.getElementById('candlePrompt');
+    const wishMessageWrap = document.getElementById('wishMessageWrap');
+    const relightBtn = document.getElementById('relightBtn');
+    const envelopeSection = document.getElementById('envelopeSection');
+    const envelopeBtn = document.getElementById('envelopeBtn');
+    const envelopeHint = document.getElementById('envelopeHint');
+    const letterPaper = document.getElementById('letterPaper');
+
+    let isCandleBlown = false;
+
+    cakeButton.addEventListener('click', () => {
+      if (isCandleBlown) return;
+      isCandleBlown = true;
+
+      cakeSvg.classList.add('candle-blown');
+      candlePrompt.classList.add('opacity-0');
+      wishMessageWrap.classList.remove('hidden');
+
+      // Launch dreamy pastel confetti shower
+      launchConfetti(110);
+
+      // Reveal wax-sealed envelope smoothly
+      setTimeout(() => {
+        envelopeSection.classList.remove('hidden');
+        envelopeSection.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      }, 650);
+    });
+
+    relightBtn.addEventListener('click', () => {
+      isCandleBlown = false;
+      cakeSvg.classList.remove('candle-blown');
+      candlePrompt.classList.remove('opacity-0');
+      wishMessageWrap.classList.add('hidden');
+    });
+
+    envelopeBtn.addEventListener('click', () => {
+      const isOpen = envelopeBtn.classList.toggle('envelope-open');
+      if (isOpen) {
+        letterPaper.classList.add('is-open');
+        envelopeHint.textContent = 'A little note for Chapter 20 💌';
+      } else {
+        letterPaper.classList.remove('is-open');
+        envelopeHint.textContent = 'Tap the wax seal to open your letter';
+      }
+    });
+
+    /* ============================================================
+       5. HTML5 CANVAS PASTEL CONFETTI (HEARTS, PETALS & SPARKLES)
+       ============================================================ */
+    const canvas = document.getElementById('confettiCanvas');
+    const ctx = canvas.getContext('2d');
+    let confettiParticles = [];
+    let confettiAnimId = null;
+
+    function resizeCanvas() {
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+    }
+    window.addEventListener('resize', resizeCanvas);
+    resizeCanvas();
+
+    const CONFETTI_COLORS = ['#ECC1CE', '#D98FA5', '#F9E8EC', '#F7DFB0', '#FFFDF9', '#E6B8C6'];
+
+    function launchConfetti(count = 90) {
+      for (let i = 0; i < count; i++) {
+        confettiParticles.push({
+          x: Math.random() * canvas.width,
+          y: -20 - Math.random() * 140,
+          size: 5 + Math.random() * 6,
+          color: CONFETTI_COLORS[Math.floor(Math.random() * CONFETTI_COLORS.length)],
+          shape: ['heart', 'petal', 'sparkle'][Math.floor(Math.random() * 3)],
+          vx: (Math.random() - 0.5) * 2.4,
+          vy: 1.8 + Math.random() * 2.8,
+          rotation: Math.random() * Math.PI * 2,
+          vr: (Math.random() - 0.5) * 0.08,
+          opacity: 0.95,
+        });
+      }
+      if (!confettiAnimId) animateConfetti();
+    }
+
+    function drawHeart(ctx, size) {
+      ctx.beginPath();
+      ctx.moveTo(0, size * 0.35);
+      ctx.bezierCurveTo(-size, -size * 0.4, -size * 0.5, -size, 0, -size * 0.35);
+      ctx.bezierCurveTo(size * 0.5, -size, size, -size * 0.4, 0, size * 0.35);
+      ctx.fill();
+    }
+
+    function drawSparkle(ctx, size) {
+      ctx.beginPath();
+      for (let i = 0; i < 4; i++) {
+        const angle = (i * Math.PI) / 2;
+        ctx.lineTo(Math.cos(angle) * size, Math.sin(angle) * size);
+        ctx.lineTo(Math.cos(angle + Math.PI / 4) * (size * 0.3), Math.sin(angle + Math.PI / 4) * (size * 0.3));
+      }
+      ctx.closePath();
+      ctx.fill();
+    }
+
+    function animateConfetti() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+      confettiParticles = confettiParticles.filter((p) => p.y < canvas.height + 30 && p.opacity > 0.05);
+
+      confettiParticles.forEach((p) => {
+        p.x += p.vx + Math.sin(p.y * 0.02) * 0.4;
+        p.y += p.vy;
+        p.rotation += p.vr;
+        if (p.y > canvas.height * 0.78) p.opacity -= 0.015;
+
+        ctx.save();
+        ctx.translate(p.x, p.y);
+        ctx.rotate(p.rotation);
+        ctx.globalAlpha = Math.max(0, p.opacity);
+        ctx.fillStyle = p.color;
+
+        if (p.shape === 'heart') {
+          drawHeart(ctx, p.size);
+        } else if (p.shape === 'sparkle') {
+          drawSparkle(ctx, p.size);
+        } else {
+          // Soft petal
+          ctx.beginPath();
+          ctx.ellipse(0, 0, p.size * 0.8, p.size * 0.45, 0, 0, Math.PI * 2);
+          ctx.fill();
+        }
+        ctx.restore();
+      });
+
+      if (confettiParticles.length > 0) {
+        confettiAnimId = requestAnimationFrame(animateConfetti);
+      } else {
+        confettiAnimId = null;
+      }
+    }
+
+    /* ============================================================
+       6. SUBTLE SCROLL REVEAL & DELICATE CLICK SPARKLES
+       ============================================================ */
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('visible');
+            observer.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.12 }
+    );
+
+    document.querySelectorAll('.reveal').forEach((el) => observer.observe(el));
+
+    // Delicate pastel sparkle on click/tap
+    document.addEventListener('pointerdown', (e) => {
+      const symbols = ['✦', '✧', '·'];
+      const colors = ['#D98FA5', '#ECC1CE', '#E8C58E'];
+      for (let i = 0; i < 4; i++) {
+        const span = document.createElement('span');
+        span.className = 'click-sparkle text-xs select-none';
+        span.textContent = symbols[Math.floor(Math.random() * symbols.length)];
+        span.style.left = `${e.clientX}px`;
+        span.style.top = `${e.clientY}px`;
+        span.style.color = colors[Math.floor(Math.random() * colors.length)];
+        span.style.setProperty('--tx', `${(Math.random() - 0.5) * 38}px`);
+        span.style.setProperty('--ty', `${(Math.random() - 0.5) * 38}px`);
+        document.body.appendChild(span);
+        setTimeout(() => span.remove(), 750);
+      }
+    });
+  </script>
+</body>
+</html>
