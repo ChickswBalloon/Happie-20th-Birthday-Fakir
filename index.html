@@ -105,4 +105,712 @@
     .nav-pill a {
       text-decoration: none;
       color: var(--muted);
-      font-size
+      font-size: 0.76rem;
+      font-weight: 500;
+      letter-spacing: 0.03em;
+      transition: color 0.2s;
+    }
+
+    .nav-pill a:hover {
+      color: var(--rose-ink);
+    }
+
+    /* Hero Section */
+    .hero {
+      min-height: 86vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 60px 24px 40px;
+      position: relative;
+      z-index: 2;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--blush);
+      color: var(--rose-ink);
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 7px 16px;
+      border-radius: 999px;
+      margin-bottom: 24px;
+    }
+
+    .hero h1 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(2.4rem, 7vw, 4.7rem);
+      font-weight: 600;
+      line-height: 1.12;
+      letter-spacing: 0.02em;
+      color: var(--ink);
+      margin-bottom: 20px;
+    }
+
+    .hero h1 span {
+      display: block;
+      font-style: italic;
+      font-weight: 500;
+      font-size: clamp(2.05rem, 6vw, 4rem);
+      color: var(--rose-ink);
+      margin-top: 6px;
+    }
+
+    .hero p {
+      max-width: 520px;
+      color: var(--muted);
+      font-size: 1rem;
+      margin-bottom: 34px;
+    }
+
+    .hero-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--rose-ink);
+      color: #FFFDF9;
+      text-decoration: none;
+      font-size: 0.9rem;
+      font-weight: 500;
+      padding: 13px 28px;
+      border-radius: 999px;
+      box-shadow: 0 10px 24px rgba(142, 74, 90, 0.2);
+      transition: transform 0.2s, background 0.2s;
+    }
+
+    .hero-btn:hover {
+      transform: translateY(-2px);
+      background: #7A3B4A;
+    }
+
+    /* Section Containers */
+    section {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 68px 22px;
+      position: relative;
+      z-index: 2;
+    }
+
+    .section-header {
+      text-align: center;
+      margin-bottom: 40px;
+    }
+
+    .section-eyebrow {
+      font-size: 0.74rem;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--blush-deep);
+      margin-bottom: 8px;
+    }
+
+    .section-header h2 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(2.1rem, 5vw, 3rem);
+      font-weight: 600;
+      color: var(--ink);
+      margin-bottom: 8px;
+    }
+
+    .section-header p {
+      color: var(--muted);
+      font-size: 0.94rem;
+    }
+
+    /* 1. Our Little Things Flip Cards (2x2 Grid) */
+    .fav-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 20px;
+      max-width: 760px;
+      margin: 0 auto;
+    }
+
+    @media (max-width: 620px) {
+      .fav-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .flip-card {
+      background: transparent;
+      height: 230px;
+      perspective: 1000px;
+      cursor: pointer;
+    }
+
+    .flip-inner {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+      transform-style: preserve-3d;
+    }
+
+    .flip-card.flipped .flip-inner {
+      transform: rotateY(180deg);
+    }
+
+    .flip-front,
+    .flip-back {
+      position: absolute;
+      inset: 0;
+      backface-visibility: hidden;
+      border-radius: 24px;
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      border: 1px solid var(--line);
+    }
+
+    .flip-front {
+      background: var(--card);
+      box-shadow: 0 10px 28px rgba(59, 48, 52, 0.04);
+      transition: border-color 0.25s;
+    }
+
+    .flip-card:hover .flip-front {
+      border-color: var(--blush-deep);
+    }
+
+    .fav-emoji {
+      font-size: 2.25rem;
+      margin-bottom: 12px;
+      background: var(--cream-soft);
+      width: 66px;
+      height: 66px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+    }
+
+    .fav-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.5rem;
+      font-weight: 600;
+      margin-bottom: 4px;
+    }
+
+    .fav-tag {
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+
+    .flip-back {
+      background: linear-gradient(145deg, #FCECEF, #FFF6F8);
+      border-color: var(--blush-deep);
+      transform: rotateY(180deg);
+    }
+
+    .flip-back p {
+      font-size: 0.93rem;
+      color: var(--ink);
+      line-height: 1.65;
+    }
+
+    .flip-back span {
+      margin-top: 12px;
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--rose-ink);
+    }
+
+    /* Best Friend Quote Card */
+    .quote-card {
+      max-width: 760px;
+      margin: 38px auto 0;
+      background: linear-gradient(135deg, #FFFDF9 0%, #FDF2F4 100%);
+      border: 1px solid var(--line);
+      border-radius: 28px;
+      padding: 36px 28px;
+      text-align: center;
+      box-shadow: 0 12px 32px rgba(142, 74, 90, 0.05);
+    }
+
+    .quote-mark {
+      font-size: 1.3rem;
+      color: var(--blush-deep);
+      margin-bottom: 10px;
+    }
+
+    .quote-text {
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-size: clamp(1.45rem, 3.6vw, 2.1rem);
+      line-height: 1.45;
+      color: var(--ink);
+      margin-bottom: 14px;
+    }
+
+    .quote-sub {
+      font-size: 0.74rem;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--rose-ink);
+    }
+
+    /* 2. Dr. Mimansha's Year 20 Prescription Pad */
+    .rx-card {
+      max-width: 680px;
+      margin: 0 auto;
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 28px;
+      padding: 36px 28px;
+      box-shadow: 0 14px 36px rgba(142, 74, 90, 0.06);
+      position: relative;
+    }
+
+    .rx-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      padding-bottom: 18px;
+      border-bottom: 1px dashed var(--blush-deep);
+      margin-bottom: 22px;
+    }
+
+    .rx-symbol {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 2.3rem;
+      font-weight: 600;
+      font-style: italic;
+      color: var(--rose-ink);
+      line-height: 1;
+    }
+
+    .rx-stamp {
+      border: 1.5px solid var(--blush-deep);
+      color: var(--rose-ink);
+      background: var(--cream-soft);
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      padding: 6px 14px;
+      border-radius: 999px;
+      transform: rotate(-2deg);
+    }
+
+    .rx-meta {
+      font-size: 0.85rem;
+      color: var(--muted);
+      margin-bottom: 18px;
+    }
+
+    .rx-meta strong {
+      color: var(--ink);
+    }
+
+    .rx-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .rx-item {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      background: var(--cream-soft);
+      border: 1px solid var(--line);
+      padding: 14px 18px;
+      border-radius: 16px;
+      cursor: pointer;
+      transition: background 0.2s, border-color 0.2s;
+    }
+
+    .rx-item:hover {
+      border-color: var(--blush-deep);
+    }
+
+    .rx-check {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      border: 1.5px solid var(--rose-ink);
+      display: grid;
+      place-items: center;
+      font-size: 0.78rem;
+      color: transparent;
+      flex-shrink: 0;
+      transition: all 0.2s;
+    }
+
+    .rx-item.taken .rx-check {
+      background: var(--rose-ink);
+      color: #FFFDF9;
+    }
+
+    .rx-item.taken .rx-dose {
+      text-decoration: line-through;
+      opacity: 0.65;
+    }
+
+    .rx-dose {
+      font-size: 0.95rem;
+      font-weight: 500;
+      color: var(--ink);
+    }
+
+    /* 3. Interactive 4, 3, 2, 1 Moods & Remind Me Of You */
+    .mood-box {
+      max-width: 760px;
+      margin: 0 auto;
+      background: var(--cream-soft);
+      border: 1px solid var(--line);
+      border-radius: 30px;
+      padding: 42px 26px;
+      text-align: center;
+    }
+
+    .countdown-btn {
+      background: var(--blush);
+      color: var(--rose-ink);
+      border: 1.5px solid var(--blush-deep);
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 0.95rem;
+      font-weight: 600;
+      padding: 13px 28px;
+      border-radius: 999px;
+      cursor: pointer;
+      box-shadow: 0 8px 20px rgba(142, 74, 90, 0.12);
+      transition: transform 0.2s, background 0.2s;
+    }
+
+    .countdown-btn:hover {
+      transform: translateY(-2px);
+      background: #F4CFD6;
+    }
+
+    .mood-stage {
+      margin: 24px auto 0;
+      max-width: 540px;
+      min-height: 126px;
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 22px;
+      padding: 22px 24px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .mood-phrase {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.85rem;
+      font-weight: 600;
+      color: var(--rose-ink);
+      margin-bottom: 6px;
+    }
+
+    .mood-reply {
+      font-size: 0.92rem;
+      color: var(--muted);
+    }
+
+    .remind-wrap {
+      margin-top: 34px;
+      padding-top: 26px;
+      border-top: 1px solid var(--line);
+    }
+
+    .remind-label {
+      font-size: 0.76rem;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--rose-ink);
+      margin-bottom: 14px;
+    }
+
+    .pill-cloud {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+    }
+
+    .remind-pill {
+      background: var(--card);
+      border: 1px solid var(--line);
+      color: var(--ink);
+      font-size: 0.84rem;
+      padding: 8px 16px;
+      border-radius: 999px;
+      box-shadow: 0 4px 12px rgba(59, 48, 52, 0.03);
+    }
+
+    /* 4. Redeemable Best Friend Vouchers */
+    .voucher-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
+      max-width: 760px;
+      margin: 0 auto;
+    }
+
+    @media (max-width: 620px) {
+      .voucher-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .voucher {
+      background: var(--card);
+      border: 1.5px dashed var(--blush-deep);
+      border-radius: 22px;
+      padding: 22px 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+      cursor: pointer;
+      position: relative;
+      transition: transform 0.2s, background 0.25s;
+    }
+
+    .voucher:hover {
+      transform: translateY(-3px);
+      background: #FFF9FA;
+    }
+
+    .voucher.claimed {
+      background: var(--cream-soft);
+      border-style: solid;
+      border-color: var(--line);
+    }
+
+    .voucher-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--blush-deep);
+    }
+
+    .voucher h3 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.45rem;
+      font-weight: 600;
+      color: var(--ink);
+      margin-top: 6px;
+    }
+
+    .voucher p {
+      font-size: 0.86rem;
+      color: var(--muted);
+    }
+
+    .voucher-btn {
+      align-self: flex-start;
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      padding: 7px 14px;
+      border-radius: 999px;
+      background: var(--blush);
+      color: var(--rose-ink);
+    }
+
+    .voucher.claimed .voucher-btn {
+      background: var(--rose-ink);
+      color: #FFFDF9;
+    }
+
+    /* 5. "Open When..." Mini Envelopes */
+    .open-when-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 18px;
+      max-width: 760px;
+      margin: 0 auto;
+    }
+
+    .mini-env {
+      background: linear-gradient(155deg, #FFFFFF 0%, #FDF1F3 100%);
+      border: 1px solid var(--line);
+      border-radius: 22px;
+      padding: 26px 20px;
+      text-align: center;
+      cursor: pointer;
+      box-shadow: 0 10px 26px rgba(142, 74, 90, 0.05);
+      transition: transform 0.25s, border-color 0.25s;
+    }
+
+    .mini-env:hover {
+      transform: translateY(-4px);
+      border-color: var(--blush-deep);
+    }
+
+    .mini-seal {
+      width: 42px;
+      height: 42px;
+      margin: 0 auto 14px;
+      border-radius: 50%;
+      background: var(--blush);
+      color: var(--rose-ink);
+      display: grid;
+      place-items: center;
+      font-size: 1.15rem;
+    }
+
+    .mini-env h3 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.38rem;
+      font-weight: 600;
+      color: var(--ink);
+      margin-bottom: 6px;
+    }
+
+    .mini-env span {
+      font-size: 0.76rem;
+      color: var(--rose-ink);
+      font-weight: 500;
+    }
+
+    /* 6. Official Best Friend Renewal Certificate */
+    .contract-card {
+      max-width: 720px;
+      margin: 0 auto;
+      background: var(--card);
+      border: 2px solid var(--line);
+      border-radius: 30px;
+      padding: 42px 28px;
+      text-align: center;
+      box-shadow: 0 16px 40px rgba(59, 48, 52, 0.05);
+      position: relative;
+    }
+
+    .contract-badge {
+      display: inline-block;
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--rose-ink);
+      background: var(--cream-soft);
+      border: 1px solid var(--line);
+      padding: 6px 16px;
+      border-radius: 999px;
+      margin-bottom: 16px;
+    }
+
+    .contract-card h2 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(2rem, 4.5vw, 2.75rem);
+      margin-bottom: 14px;
+    }
+
+    .contract-terms {
+      max-width: 540px;
+      margin: 0 auto 26px;
+      font-size: 0.98rem;
+      color: var(--ink);
+      line-height: 1.75;
+    }
+
+    .sign-btn {
+      background: var(--rose-ink);
+      color: #FFFDF9;
+      border: none;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 0.88rem;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      padding: 13px 30px;
+      border-radius: 999px;
+      cursor: pointer;
+      box-shadow: 0 10px 24px rgba(142, 74, 90, 0.2);
+      transition: transform 0.2s, background 0.2s;
+    }
+
+    .sign-btn:hover {
+      transform: translateY(-2px);
+      background: #7A3B4A;
+    }
+
+    .signature-box {
+      display: none;
+      margin-top: 22px;
+      padding-top: 18px;
+      border-top: 1px dashed var(--blush-deep);
+    }
+
+    .signature-box.signed {
+      display: block;
+      animation: fadeUp 0.5s ease forwards;
+    }
+
+    .signature-script {
+      font-family: 'Caveat', cursive;
+      font-size: 2rem;
+      color: var(--rose-ink);
+    }
+
+    /* 7. Minimalist Polaroid Corner */
+    .polaroid-wrap {
+      background: var(--cream-soft);
+      border: 1px solid var(--line);
+      border-radius: 32px;
+      padding: 50px 24px;
+    }
+
+    .polaroid-grid {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 26px;
+    }
+
+    .polaroid {
+      background: #FFFFFF;
+      padding: 14px 14px 22px;
+      width: 210px;
+      border-radius: 6px;
+      border: 1px solid #EFE4E6;
+      box-shadow: 0 14px 30px rgba(59, 48, 52, 0.07);
+      cursor: pointer;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .polaroid:nth-child(1) { transform: rotate(-3deg); }
+    .polaroid:nth-child(2) { transform: rotate(2.5deg); }
+    .polaroid:nth-child(3) { transform: rotate(-2deg); }
+    .polaroid:nth-child(4) { transform: rotate(3.2deg); }
+
+    .polaroid:hover {
+      transform: rotate(0deg) translateY(-6px) scale(1.03);
+      box-shadow: 0 20px 36px rgba(142, 74, 90, 0.14);
+      z-index: 5;
+    }
+
+    .polaroid-photo {
+      width: 100%;
+      height: 185px;
+      border-radius: 3px;
+      background: linear-gradient(135deg, var(--blush), var(--butter));
+      display: flex;
+      flex-direction: column;
+      align-items: center;
