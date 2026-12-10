@@ -37,22 +37,61 @@
       overflow-x: hidden;
     }
 
+    /* Clickable Floating Easter Egg Doodles */
     .doodle {
       position: fixed;
-      pointer-events: none;
-      z-index: 1;
-      opacity: 0.42;
-      font-size: 1.3rem;
+      pointer-events: auto;
+      cursor: pointer;
+      user-select: none;
+      -webkit-tap-highlight-color: transparent;
+      z-index: 45;
+      opacity: 0.72;
+      font-size: 1.5rem;
+      padding: 6px;
+      border-radius: 50%;
+      transition: transform 0.25s ease, opacity 0.25s ease;
       animation: floatSlow 7s ease-in-out infinite;
     }
-    .d1 { top: 14%; left: 6%; }
-    .d2 { top: 24%; right: 7%; animation-delay: 1.8s; }
-    .d3 { top: 62%; left: 5%; animation-delay: 3.2s; }
-    .d4 { top: 78%; right: 6%; animation-delay: 4.5s; }
+    .doodle:hover, .doodle:active {
+      opacity: 1;
+      transform: scale(1.3);
+    }
+    .d1 { top: 14%; left: 5%; }
+    .d2 { top: 23%; right: 6%; animation-delay: 1.8s; }
+    .d3 { top: 64%; left: 4%; animation-delay: 3.2s; }
+    .d4 { top: 76%; right: 5%; animation-delay: 4.5s; }
 
     @keyframes floatSlow {
       0%, 100% { transform: translateY(0) rotate(-4deg); }
       50% { transform: translateY(-12px) rotate(5deg); }
+    }
+
+    /* Secret Compliment Toast */
+    .secret-toast {
+      position: fixed;
+      top: 66px;
+      left: 50%;
+      transform: translateX(-50%) translateY(-18px);
+      z-index: 110;
+      background: rgba(255, 253, 249, 0.96);
+      -webkit-backdrop-filter: blur(12px);
+      backdrop-filter: blur(12px);
+      border: 1.5px solid var(--blush-deep);
+      color: var(--rose-ink);
+      font-size: 0.86rem;
+      font-weight: 600;
+      padding: 11px 20px;
+      border-radius: 999px;
+      box-shadow: 0 12px 30px rgba(142, 74, 90, 0.18);
+      max-width: 90vw;
+      text-align: center;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.3s ease, transform 0.3s ease;
+    }
+    .secret-toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
     }
 
     .pop-emoji {
@@ -79,7 +118,7 @@
 
     .nav-pill {
       display: flex;
-      gap: 14px;
+      gap: 12px;
       align-items: center;
       flex-wrap: wrap;
       justify-content: center;
@@ -88,7 +127,7 @@
       -webkit-backdrop-filter: blur(12px);
       backdrop-filter: blur(12px);
       border: 1px solid var(--line);
-      padding: 9px 18px;
+      padding: 9px 16px;
       border-radius: 999px;
       box-shadow: 0 8px 24px rgba(142, 74, 90, 0.06);
     }
@@ -96,7 +135,7 @@
     .nav-pill a {
       text-decoration: none;
       color: var(--muted);
-      font-size: 0.76rem;
+      font-size: 0.75rem;
       font-weight: 500;
       letter-spacing: 0.03em;
     }
@@ -152,7 +191,14 @@
       max-width: 520px;
       color: var(--muted);
       font-size: 1rem;
-      margin-bottom: 34px;
+      margin-bottom: 14px;
+    }
+
+    .easter-hint {
+      font-size: 0.78rem;
+      color: var(--rose-ink);
+      opacity: 0.85;
+      margin-bottom: 28px;
     }
 
     .hero-btn {
@@ -738,7 +784,118 @@
 
     .mini-env span { font-size: 0.76rem; color: var(--rose-ink); font-weight: 500; }
 
-    /* 7. Contract */
+    /* 7. Un-Cancelable Mini Quiz */
+    .quiz-card {
+      max-width: 680px;
+      margin: 0 auto;
+      background: var(--cream-soft);
+      border: 1px solid var(--line);
+      border-radius: 30px;
+      padding: 38px 24px;
+      text-align: center;
+      box-shadow: 0 14px 36px rgba(142, 74, 90, 0.05);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .quiz-step-pill {
+      display: inline-block;
+      background: var(--card);
+      border: 1px solid var(--line);
+      color: var(--rose-ink);
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      padding: 5px 14px;
+      border-radius: 999px;
+      margin-bottom: 16px;
+    }
+
+    .quiz-question {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: clamp(1.65rem, 4.2vw, 2.2rem);
+      font-weight: 600;
+      color: var(--ink);
+      margin-bottom: 22px;
+      line-height: 1.3;
+    }
+
+    .quiz-options {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      max-width: 460px;
+      margin: 0 auto;
+    }
+
+    .quiz-opt-btn {
+      background: var(--card);
+      border: 1.5px solid var(--line);
+      color: var(--ink);
+      font-family: inherit;
+      font-size: 0.94rem;
+      font-weight: 500;
+      padding: 14px 20px;
+      border-radius: 18px;
+      cursor: pointer;
+      transition: border-color 0.2s, background 0.2s, transform 0.15s;
+    }
+    .quiz-opt-btn:hover {
+      border-color: var(--blush-deep);
+      background: #FFF8F9;
+    }
+
+    .quiz-reaction {
+      margin-top: 18px;
+      font-size: 0.93rem;
+      color: var(--rose-ink);
+      font-weight: 500;
+      min-height: 24px;
+    }
+
+    .dodge-arena {
+      position: relative;
+      height: 150px;
+      max-width: 460px;
+      margin: 10px auto 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 16px;
+    }
+
+    .stay-btn {
+      background: var(--rose-ink);
+      color: #FFFDF9;
+      border: none;
+      font-family: inherit;
+      font-size: 0.92rem;
+      font-weight: 600;
+      padding: 13px 24px;
+      border-radius: 999px;
+      cursor: pointer;
+      box-shadow: 0 10px 24px rgba(142, 74, 90, 0.22);
+      z-index: 5;
+    }
+
+    .dodge-btn {
+      background: var(--card);
+      color: var(--muted);
+      border: 1px solid var(--line);
+      font-family: inherit;
+      font-size: 0.88rem;
+      font-weight: 500;
+      padding: 11px 22px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: left 0.18s ease-out, top 0.18s ease-out;
+      z-index: 6;
+      user-select: none;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    /* 8. Contract */
     .contract-card {
       max-width: 720px;
       margin: 0 auto;
@@ -805,7 +962,7 @@
       color: var(--rose-ink);
     }
 
-    /* 8. Polaroids */
+    /* 9. Polaroids */
     .polaroid-wrap {
       background: var(--cream-soft);
       border: 1px solid var(--line);
@@ -860,7 +1017,7 @@
       margin-top: 12px;
     }
 
-    /* 9. Candle Finale */
+    /* 10. Candle Finale */
     .finale-box {
       background: var(--card);
       border: 1px solid var(--line);
@@ -1071,10 +1228,14 @@
 
   <canvas id="confettiCanvas"></canvas>
 
-  <div class="doodle d1">🐥</div>
-  <div class="doodle d2">🎈</div>
-  <div class="doodle d3">✨</div>
-  <div class="doodle d4">🫶🏻</div>
+  <!-- Secret Compliment Toast -->
+  <div class="secret-toast" id="secretToast"></div>
+
+  <!-- Clickable Floating Easter Egg Doodles -->
+  <div class="doodle d1" onclick="triggerEasterEgg('chick', event)">🐥</div>
+  <div class="doodle d2" onclick="triggerEasterEgg('balloon', event)">🎈</div>
+  <div class="doodle d3" onclick="triggerEasterEgg('sparkle', event)">✨</div>
+  <div class="doodle d4" onclick="triggerEasterEgg('heart', event)">🫶🏻</div>
 
   <nav>
     <div class="nav-pill">
@@ -1082,7 +1243,7 @@
       <a href="#manifest">MBBS 2026</a>
       <a href="#prescription">Rx • 20</a>
       <a href="#moods">4, 3, 2, 1</a>
-      <a href="#vouchers">Vouchers</a>
+      <a href="#quiz">Quiz</a>
       <a href="#openwhen">Open When</a>
       <a href="#wish">Wish</a>
     </div>
@@ -1092,6 +1253,7 @@
     <div class="badge">Chapter Twenty • Always My Pretty-fect Girl 🎈</div>
     <h1>HAPPIE BIRTHDAY <span>DR. MIMANSHA KULDEEP 🎈🐥</span></h1>
     <p>A tiny, cozy corner of the internet made just for you, filled with our inside jokes, favourite rituals, and every wish I have for you as you step into 20.</p>
+    <div class="easter-hint">Psst: tap the floating 🐥 🎈 ✨ 🫶🏻 emojis around the screen for hidden compliments</div>
     <a href="#favourites" class="hero-btn">Unwrap your day ↓</a>
   </header>
 
@@ -1175,7 +1337,7 @@
         </div>
         <div class="rx-item" onclick="this.classList.toggle('taken')">
           <div class="rx-check">✓</div>
-          <div class="rx-dose">Unlimited passenger-seat privileges</div>
+          <div class="rx-dose">Unlimited passenger seat privileges</div>
         </div>
         <div class="rx-item" onclick="this.classList.toggle('taken')">
           <div class="rx-check">✓</div>
@@ -1246,12 +1408,32 @@
     <div class="open-when-grid" id="openWhenGrid"></div>
   </section>
 
+  <!-- The Un-Cancelable Mini Quiz -->
+  <section id="quiz">
+    <div class="section-header">
+      <div class="section-eyebrow">Quick Check • 3 Questions</div>
+      <h2>The Un-Cancelable Mini Quiz</h2>
+      <p>Answer honestly, Dr. Mimansha.</p>
+    </div>
+
+    <div class="quiz-card" id="quizCard">
+      <div class="quiz-step-pill" id="quizStepPill">Question 1 of 3</div>
+      <div class="quiz-question" id="quizQuestion">Who officially owns the passenger seat for life?</div>
+      <div class="quiz-options" id="quizOptions"></div>
+      <div class="dodge-arena" id="dodgeArena" style="display:none;">
+        <button class="stay-btn" onclick="finishQuizStay()">Never, Stuck Forever 🫶🏻</button>
+        <button class="dodge-btn" id="dodgeYesBtn" onmouseover="dodgeButton()" ontouchstart="dodgeButton(event)" onclick="dodgeButton(event)">Yes</button>
+      </div>
+      <div class="quiz-reaction" id="quizReaction"></div>
+    </div>
+  </section>
+
   <section id="contract">
     <div class="contract-card">
       <div class="contract-badge">Official Best Friend Renewal • Year 20</div>
       <h2>Forever Friendship Contract</h2>
       <p class="contract-terms">
-        By turning 20 today, <strong>Dr. Mimansha Kuldeep (Fakir 🐥)</strong> hereby renews her best-friend status for another year.<br /><br />
+        By turning 20 today, <strong>Dr. Mimansha Kuldeep (Fakir 🐥)</strong> hereby renews her best friend status for another year.<br /><br />
         <em>“You cannot cancel this subscription. You are stuck with me for forever. Now. You have to deal with me.”</em>
       </p>
       <button class="sign-btn" id="signBtn" onclick="signContract()">Tap to Sign ✦</button>
@@ -1322,6 +1504,41 @@
   </div>
 
   <script>
+    const EASTER_EGGS = {
+      chick: [
+        "🐥 Secret unlocked: You are literally the cutest human on earth, Fakir!",
+        "🐥 Little chick reminder: Keep smiling with that big dimple on your face!"
+      ],
+      balloon: [
+        "🎈 Secret unlocked: Chapter 20 looks Bherrryy Good on Dr. Mimansha Kuldeep!",
+        "🎈 Birthday blessing: May every single thing on your wishlist come true 🧿"
+      ],
+      sparkle: [
+        "✨ Secret unlocked: Always my Pretty-fect Girl, today and forever!",
+        "✨ Good luck charm: MBBS Class of 2026 is already waiting for you 🩺"
+      ],
+      heart: [
+        "🫶🏻 Secret unlocked: Even if you don’t consider me anything, for me you are always my #1!",
+        "🫶🏻 BMW & Fakir: Holding on gently with trust, always and forever."
+      ]
+    };
+    const eggCounters = { chick: 0, balloon: 0, sparkle: 0, heart: 0 };
+    let toastTimer = null;
+
+    function triggerEasterEgg(type, e) {
+      const list = EASTER_EGGS[type];
+      const msg = list[eggCounters[type] % list.length];
+      eggCounters[type]++;
+
+      const toast = document.getElementById("secretToast");
+      toast.textContent = msg;
+      toast.classList.add("show");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toast.classList.remove("show"), 3200);
+
+      spawnHearts(e, ["🐥", "🎈", "✨", "🫶🏻"]);
+    }
+
     const FAVOURITE_THINGS = [
       {
         emoji: "🚗",
@@ -1333,7 +1550,7 @@
         emoji: "📞",
         title: "Endless Calls & Chugali",
         tag: "Our favourite ritual",
-        wish: "Here’s to a thousand more hours of nonstop calls, zero-filter chugali sessions, and laughing over the most random things until way past midnight."
+        wish: "Here’s to a thousand more hours of nonstop calls, zero filter chugali sessions, and laughing over the most random things until way past midnight."
       },
       {
         emoji: "✨",
@@ -1352,7 +1569,7 @@
     const MANIFESTATIONS = [
       "Dr. Mimansha Kuldeep, MBBS • Class of 2026. This time you win, because seeing you win is also a win for me 🎈",
       "White coat, stethoscope, and that big dimple smile on result day. NEET 2026 is yours, Fakir 🩺🧿",
-      "Every late-night revision and every sacrifice is paying off. Always my Pretty-fect Girl, always a winner ✨",
+      "Every late night revision and every sacrifice is paying off. Always my Pretty-fect Girl, always a winner ✨",
       "You already have my ashirwaad ✨🫷🏻 Walk into NEET 2026 calm, strong, and unstoppable 🫶🏻"
     ];
 
@@ -1360,7 +1577,7 @@
       { phrase: "“Rondru” 🥺", reply: "Certified emotional baby who still acts tough, and if you ever cry, you already know who to call 😊" },
       { phrase: "“Chepti” 🐥", reply: "Forever glued to my life with zero escape, stuck with each other for good 🫶🏻" },
       { phrase: "“Sar Dard • My Fav Headache” 🤕", reply: "The only headache I’d happily deal with every single day without complaining ✨" },
-      { phrase: "“Fhaatu” 🫣", reply: "Scaredy-cat over everything, brave only when picking arguments with me 😂" },
+      { phrase: "“Fhaatu” 🫣", reply: "Scaredy cat over everything, brave only when picking arguments with me 😂" },
       { phrase: "“Muhh Fulne Waali” 🐡", reply: "World champion at puffing her cheeks in 0.2 seconds, still pyaari lagti hai 🌷" },
       { phrase: "“Akdu” 😤", reply: "Full attitude on the outside, 100% softie on the inside 🐥" },
       { phrase: "“Always My Pretty-fect Girl” ✨", reply: "Dr. Mimansha Kuldeep, MBBS • Class of 2026, and the girl who’s going to make everyone so proud 🩺🎈" }
@@ -1369,7 +1586,7 @@
     const VOUCHERS = [
       {
         code: "VOUCHER • 01",
-        title: "One Free Late-Night Rant Call",
+        title: "One Free Late Night Rant Call",
         desc: "Zero judgment, unlimited minutes, 100% taking your side no matter what."
       },
       {
@@ -1385,7 +1602,7 @@
       {
         code: "VOUCHER • 04",
         title: "Therapy Payment: Cash, Cheque, or Card?",
-        desc: "Overthinking & life-advice session. Spoiler: always 100% free for Fakir 🐥"
+        desc: "Overthinking & life advice session. Spoiler: always 100% free for Fakir 🐥"
       }
     ];
 
@@ -1416,6 +1633,23 @@
       }
     ];
 
+    const QUIZ_STEPS = [
+      {
+        question: "Who officially owns the passenger seat for life?",
+        options: [
+          { text: "Dr. Mimansha Kuldeep (Obviously) 🚗", reply: "Correct! VIP passenger seat and full DJ control locked in forever ✨" },
+          { text: "Anyone else", reply: "Wrong answer! Nice try, that seat has Fakir’s name engraved on it 🐥" }
+        ]
+      },
+      {
+        question: "When you say “Idc” or “Bhaaggg”, what does it really mean?",
+        options: [
+          { text: "Stay on the call & listen to my chugali 📞", reply: "10/10 accuracy! Translation decoded perfectly 😂" },
+          { text: "I actually don’t care", reply: "Biggest lie ever told! You care the most and that’s why you’re my #1 🌷" }
+        ]
+      }
+    ];
+
     const POLAROIDS = [
       { emoji: "🐥", imageUrl: "", caption: "Always my Pretty-fect Girl 🐥", note: "Always the brightest energy in every room." },
       { emoji: "🎈", imageUrl: "", caption: "Core memories ✨", note: "Laughing until we couldn't breathe." },
@@ -1430,7 +1664,77 @@
       sign: "Always yours, BMW 🎈🐥"
     };
 
+    let quizStep = 0;
+
+    function renderQuiz() {
+      const pill = document.getElementById("quizStepPill");
+      const qEl = document.getElementById("quizQuestion");
+      const optsEl = document.getElementById("quizOptions");
+      const dodgeArena = document.getElementById("dodgeArena");
+      const reactionEl = document.getElementById("quizReaction");
+
+      if (quizStep < QUIZ_STEPS.length) {
+        const current = QUIZ_STEPS[quizStep];
+        pill.textContent = "Question " + (quizStep + 1) + " of 3";
+        qEl.textContent = current.question;
+        optsEl.style.display = "flex";
+        dodgeArena.style.display = "none";
+        optsEl.innerHTML = "";
+
+        current.options.forEach(opt => {
+          const btn = document.createElement("button");
+          btn.className = "quiz-opt-btn";
+          btn.textContent = opt.text;
+          btn.onclick = () => {
+            reactionEl.textContent = opt.reply;
+            setTimeout(() => {
+              quizStep++;
+              reactionEl.textContent = "";
+              renderQuiz();
+            }, 1350);
+          };
+          optsEl.appendChild(btn);
+        });
+      } else {
+        pill.textContent = "Question 3 of 3 • Final Boss";
+        qEl.textContent = "Do you want to cancel your BMW subscription?";
+        optsEl.style.display = "none";
+        dodgeArena.style.display = "flex";
+        reactionEl.textContent = "Try tapping Yes if you dare 😂";
+      }
+    }
+
+    const DODGE_LABELS = ["Nope!", "Too slow 🐥", "Error 404", "Nice try 😂", "Blocked 🫶🏻", "Stuck forever!"];
+    let dodgeCount = 0;
+
+    function dodgeButton(e) {
+      if (e) e.preventDefault();
+      const btn = document.getElementById("dodgeYesBtn");
+      const arena = document.getElementById("dodgeArena");
+      btn.style.position = "absolute";
+
+      const maxX = Math.max(20, arena.clientWidth - btn.offsetWidth - 16);
+      const maxY = Math.max(10, arena.clientHeight - btn.offsetHeight - 10);
+      const randX = Math.floor(Math.random() * maxX);
+      const randY = Math.floor(Math.random() * maxY);
+
+      btn.style.left = randX + "px";
+      btn.style.top = randY + "px";
+      btn.textContent = DODGE_LABELS[dodgeCount % DODGE_LABELS.length];
+      dodgeCount++;
+
+      document.getElementById("quizReaction").textContent = "Button rejected your tap! Only one valid choice exists 🐥";
+    }
+
+    function finishQuizStay() {
+      document.getElementById("dodgeYesBtn").style.display = "none";
+      document.getElementById("quizReaction").textContent = "Best decision ever! Zero cancellations allowed, BMW & Fakir forever 🎈🐥🫶🏻";
+      launchConfetti();
+    }
+
     function initPage() {
+      renderQuiz();
+
       const favGrid = document.getElementById("favGrid");
       FAVOURITE_THINGS.forEach(item => {
         const card = document.createElement("div");
