@@ -6,7 +6,7 @@
   <title>Happie 20th Birthday, Dr. Mimansha Kuldeep 🎈🐥</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
   <style>
     :root {
       --cream: #FFFDF9;
@@ -21,15 +21,8 @@
       --butter: #FCECC9;
     }
 
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
-
-    html {
-      scroll-behavior: smooth;
-    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
 
     body {
       background-color: var(--cream);
@@ -39,7 +32,7 @@
         radial-gradient(circle at 18% 65%, rgba(248, 221, 226, 0.35) 0%, transparent 40%),
         radial-gradient(circle at 85% 88%, rgba(252, 236, 201, 0.35) 0%, transparent 38%);
       color: var(--ink);
-      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
       line-height: 1.6;
       overflow-x: hidden;
     }
@@ -52,13 +45,13 @@
       font-size: 1.3rem;
       animation: floatSlow 7s ease-in-out infinite;
     }
-    .doodle.d1 { top: 14%; left: 6%; animation-delay: 0s; }
-    .doodle.d2 { top: 24%; right: 7%; animation-delay: 1.8s; }
-    .doodle.d3 { top: 62%; left: 5%; animation-delay: 3.2s; }
-    .doodle.d4 { top: 78%; right: 6%; animation-delay: 4.5s; }
+    .d1 { top: 14%; left: 6%; }
+    .d2 { top: 24%; right: 7%; animation-delay: 1.8s; }
+    .d3 { top: 62%; left: 5%; animation-delay: 3.2s; }
+    .d4 { top: 78%; right: 6%; animation-delay: 4.5s; }
 
     @keyframes floatSlow {
-      0%, 100% { transform: translateY(0px) rotate(-4deg); }
+      0%, 100% { transform: translateY(0) rotate(-4deg); }
       50% { transform: translateY(-12px) rotate(5deg); }
     }
 
@@ -91,7 +84,7 @@
       flex-wrap: wrap;
       justify-content: center;
       max-width: 95vw;
-      background: rgba(255, 253, 249, 0.88);
+      background: rgba(255, 253, 249, 0.9);
       -webkit-backdrop-filter: blur(12px);
       backdrop-filter: blur(12px);
       border: 1px solid var(--line);
@@ -106,12 +99,8 @@
       font-size: 0.76rem;
       font-weight: 500;
       letter-spacing: 0.03em;
-      transition: color 0.2s;
     }
-
-    .nav-pill a:hover {
-      color: var(--rose-ink);
-    }
+    .nav-pill a:hover { color: var(--rose-ink); }
 
     .hero {
       min-height: 86vh;
@@ -141,7 +130,7 @@
     }
 
     .hero h1 {
-      font-family: 'Cormorant Garamond', serif;
+      font-family: 'Cormorant Garamond', Georgia, serif;
       font-size: clamp(2.4rem, 7vw, 4.7rem);
       font-weight: 600;
       line-height: 1.12;
@@ -178,25 +167,19 @@
       padding: 13px 28px;
       border-radius: 999px;
       box-shadow: 0 10px 24px rgba(142, 74, 90, 0.2);
-      transition: transform 0.2s, background 0.2s;
-    }
-
-    .hero-btn:hover {
-      transform: translateY(-2px);
-      background: #7A3B4A;
     }
 
     section {
       max-width: 960px;
       margin: 0 auto;
-      padding: 68px 22px;
+      padding: 64px 22px;
       position: relative;
       z-index: 2;
     }
 
     .section-header {
       text-align: center;
-      margin-bottom: 40px;
+      margin-bottom: 38px;
     }
 
     .section-eyebrow {
@@ -209,7 +192,7 @@
     }
 
     .section-header h2 {
-      font-family: 'Cormorant Garamond', serif;
+      font-family: 'Cormorant Garamond', Georgia, serif;
       font-size: clamp(2.1rem, 5vw, 3rem);
       font-weight: 600;
       color: var(--ink);
@@ -228,11 +211,8 @@
       max-width: 760px;
       margin: 0 auto;
     }
-
     @media (max-width: 620px) {
-      .fav-grid {
-        grid-template-columns: 1fr;
-      }
+      .fav-grid { grid-template-columns: 1fr; }
     }
 
     .flip-card {
@@ -257,8 +237,7 @@
       transform: rotateY(180deg);
     }
 
-    .flip-front,
-    .flip-back {
+    .flip-front, .flip-back {
       position: absolute;
       inset: 0;
       -webkit-backface-visibility: hidden;
@@ -276,11 +255,6 @@
     .flip-front {
       background: var(--card);
       box-shadow: 0 10px 28px rgba(59, 48, 52, 0.04);
-      transition: border-color 0.25s;
-    }
-
-    .flip-card:hover .flip-front {
-      border-color: var(--blush-deep);
     }
 
     .fav-emoji {
@@ -295,16 +269,13 @@
     }
 
     .fav-title {
-      font-family: 'Cormorant Garamond', serif;
+      font-family: 'Cormorant Garamond', Georgia, serif;
       font-size: 1.5rem;
       font-weight: 600;
       margin-bottom: 4px;
     }
 
-    .fav-tag {
-      font-size: 0.78rem;
-      color: var(--muted);
-    }
+    .fav-tag { font-size: 0.78rem; color: var(--muted); }
 
     .flip-back {
       background: linear-gradient(145deg, #FCECEF, #FFF6F8);
@@ -313,12 +284,7 @@
       transform: rotateY(180deg);
     }
 
-    .flip-back p {
-      font-size: 0.93rem;
-      color: var(--ink);
-      line-height: 1.65;
-    }
-
+    .flip-back p { font-size: 0.93rem; color: var(--ink); line-height: 1.65; }
     .flip-back span {
       margin-top: 12px;
       font-size: 0.72rem;
@@ -339,21 +305,15 @@
       box-shadow: 0 12px 32px rgba(142, 74, 90, 0.05);
     }
 
-    .quote-mark {
-      font-size: 1.3rem;
-      color: var(--blush-deep);
-      margin-bottom: 10px;
-    }
-
+    .quote-mark { font-size: 1.3rem; color: var(--blush-deep); margin-bottom: 10px; }
     .quote-text {
-      font-family: 'Cormorant Garamond', serif;
+      font-family: 'Cormorant Garamond', Georgia, serif;
       font-style: italic;
       font-size: clamp(1.45rem, 3.6vw, 2.1rem);
       line-height: 1.45;
       color: var(--ink);
       margin-bottom: 14px;
     }
-
     .quote-sub {
       font-size: 0.74rem;
       font-weight: 600;
@@ -370,7 +330,6 @@
       border-radius: 28px;
       padding: 36px 28px;
       box-shadow: 0 14px 36px rgba(142, 74, 90, 0.06);
-      position: relative;
     }
 
     .rx-top {
@@ -385,9 +344,1057 @@
     }
 
     .rx-symbol {
-      font-family: 'Cormorant Garamond', serif;
+      font-family: 'Cormorant Garamond', Georgia, serif;
       font-size: 2.3rem;
       font-weight: 600;
       font-style: italic;
       color: var(--rose-ink);
-      line
+      line-height: 1;
+    }
+
+    .rx-stamp {
+      border: 1.5px solid var(--blush-deep);
+      color: var(--rose-ink);
+      background: var(--cream-soft);
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      padding: 6px 14px;
+      border-radius: 999px;
+      transform: rotate(-2deg);
+    }
+
+    .rx-meta { font-size: 0.85rem; color: var(--muted); margin-bottom: 18px; }
+    .rx-meta strong { color: var(--ink); }
+    .rx-list { display: flex; flex-direction: column; gap: 12px; }
+
+    .rx-item {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      background: var(--cream-soft);
+      border: 1px solid var(--line);
+      padding: 14px 18px;
+      border-radius: 16px;
+      cursor: pointer;
+    }
+
+    .rx-check {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      border: 1.5px solid var(--rose-ink);
+      display: grid;
+      place-items: center;
+      font-size: 0.78rem;
+      color: transparent;
+      flex-shrink: 0;
+    }
+
+    .rx-item.taken .rx-check { background: var(--rose-ink); color: #FFFDF9; }
+    .rx-item.taken .rx-dose { text-decoration: line-through; opacity: 0.65; }
+    .rx-dose { font-size: 0.95rem; font-weight: 500; color: var(--ink); }
+
+    .mood-box {
+      max-width: 760px;
+      margin: 0 auto;
+      background: var(--cream-soft);
+      border: 1px solid var(--line);
+      border-radius: 30px;
+      padding: 42px 26px;
+      text-align: center;
+    }
+
+    .countdown-btn {
+      background: var(--blush);
+      color: var(--rose-ink);
+      border: 1.5px solid var(--blush-deep);
+      font-family: inherit;
+      font-size: 0.95rem;
+      font-weight: 600;
+      padding: 13px 28px;
+      border-radius: 999px;
+      cursor: pointer;
+      box-shadow: 0 8px 20px rgba(142, 74, 90, 0.12);
+    }
+
+    .mood-stage {
+      margin: 24px auto 0;
+      max-width: 540px;
+      min-height: 126px;
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 22px;
+      padding: 22px 24px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .mood-phrase {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 1.85rem;
+      font-weight: 600;
+      color: var(--rose-ink);
+      margin-bottom: 6px;
+    }
+
+    .mood-reply { font-size: 0.92rem; color: var(--muted); }
+
+    .remind-wrap {
+      margin-top: 34px;
+      padding-top: 26px;
+      border-top: 1px solid var(--line);
+    }
+
+    .remind-label {
+      font-size: 0.76rem;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--rose-ink);
+      margin-bottom: 14px;
+    }
+
+    .pill-cloud { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
+    .remind-pill {
+      background: var(--card);
+      border: 1px solid var(--line);
+      color: var(--ink);
+      font-size: 0.84rem;
+      padding: 8px 16px;
+      border-radius: 999px;
+    }
+
+    .voucher-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
+      max-width: 760px;
+      margin: 0 auto;
+    }
+    @media (max-width: 620px) {
+      .voucher-grid { grid-template-columns: 1fr; }
+    }
+
+    .voucher {
+      background: var(--card);
+      border: 1.5px dashed var(--blush-deep);
+      border-radius: 22px;
+      padding: 22px 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+      cursor: pointer;
+    }
+
+    .voucher.claimed {
+      background: var(--cream-soft);
+      border-style: solid;
+      border-color: var(--line);
+    }
+
+    .voucher-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--blush-deep);
+    }
+
+    .voucher h3 {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 1.45rem;
+      font-weight: 600;
+      color: var(--ink);
+      margin-top: 6px;
+    }
+
+    .voucher p { font-size: 0.86rem; color: var(--muted); }
+
+    .voucher-btn {
+      align-self: flex-start;
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      padding: 7px 14px;
+      border-radius: 999px;
+      background: var(--blush);
+      color: var(--rose-ink);
+    }
+    .voucher.claimed .voucher-btn { background: var(--rose-ink); color: #FFFDF9; }
+
+    .open-when-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 18px;
+      max-width: 760px;
+      margin: 0 auto;
+    }
+
+    .mini-env {
+      background: linear-gradient(155deg, #FFFFFF 0%, #FDF1F3 100%);
+      border: 1px solid var(--line);
+      border-radius: 22px;
+      padding: 26px 20px;
+      text-align: center;
+      cursor: pointer;
+      box-shadow: 0 10px 26px rgba(142, 74, 90, 0.05);
+    }
+
+    .mini-seal {
+      width: 42px;
+      height: 42px;
+      margin: 0 auto 14px;
+      border-radius: 50%;
+      background: var(--blush);
+      color: var(--rose-ink);
+      display: grid;
+      place-items: center;
+      font-size: 1.15rem;
+    }
+
+    .mini-env h3 {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 1.38rem;
+      font-weight: 600;
+      color: var(--ink);
+      margin-bottom: 6px;
+    }
+
+    .mini-env span { font-size: 0.76rem; color: var(--rose-ink); font-weight: 500; }
+
+    .contract-card {
+      max-width: 720px;
+      margin: 0 auto;
+      background: var(--card);
+      border: 2px solid var(--line);
+      border-radius: 30px;
+      padding: 42px 28px;
+      text-align: center;
+      box-shadow: 0 16px 40px rgba(59, 48, 52, 0.05);
+    }
+
+    .contract-badge {
+      display: inline-block;
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--rose-ink);
+      background: var(--cream-soft);
+      border: 1px solid var(--line);
+      padding: 6px 16px;
+      border-radius: 999px;
+      margin-bottom: 16px;
+    }
+
+    .contract-card h2 {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: clamp(2rem, 4.5vw, 2.75rem);
+      margin-bottom: 14px;
+    }
+
+    .contract-terms {
+      max-width: 540px;
+      margin: 0 auto 26px;
+      font-size: 0.98rem;
+      color: var(--ink);
+      line-height: 1.75;
+    }
+
+    .sign-btn {
+      background: var(--rose-ink);
+      color: #FFFDF9;
+      border: none;
+      font-family: inherit;
+      font-size: 0.88rem;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      padding: 13px 30px;
+      border-radius: 999px;
+      cursor: pointer;
+      box-shadow: 0 10px 24px rgba(142, 74, 90, 0.2);
+    }
+
+    .signature-box {
+      display: none;
+      margin-top: 22px;
+      padding-top: 18px;
+      border-top: 1px dashed var(--blush-deep);
+    }
+    .signature-box.signed { display: block; animation: fadeUp 0.5s ease forwards; }
+    .signature-script {
+      font-family: 'Caveat', cursive;
+      font-size: 2rem;
+      color: var(--rose-ink);
+    }
+
+    .polaroid-wrap {
+      background: var(--cream-soft);
+      border: 1px solid var(--line);
+      border-radius: 32px;
+      padding: 50px 24px;
+    }
+
+    .polaroid-grid {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 26px;
+    }
+
+    .polaroid {
+      background: #FFFFFF;
+      padding: 14px 14px 22px;
+      width: 210px;
+      border-radius: 6px;
+      border: 1px solid #EFE4E6;
+      box-shadow: 0 14px 30px rgba(59, 48, 52, 0.07);
+      cursor: pointer;
+      transition: transform 0.3s ease;
+    }
+
+    .polaroid:nth-child(1) { transform: rotate(-3deg); }
+    .polaroid:nth-child(2) { transform: rotate(2.5deg); }
+    .polaroid:nth-child(3) { transform: rotate(-2deg); }
+    .polaroid:nth-child(4) { transform: rotate(3.2deg); }
+    .polaroid:hover { transform: rotate(0deg) translateY(-6px) scale(1.03); }
+
+    .polaroid-photo {
+      width: 100%;
+      height: 185px;
+      border-radius: 3px;
+      background: linear-gradient(135deg, var(--blush), var(--butter));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      color: var(--rose-ink);
+      font-size: 2.2rem;
+    }
+
+    .polaroid-photo img { width: 100%; height: 100%; object-fit: cover; }
+
+    .polaroid-caption {
+      font-family: 'Caveat', cursive;
+      font-size: 1.35rem;
+      color: var(--ink);
+      text-align: center;
+      margin-top: 12px;
+    }
+
+    .finale-box {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 32px;
+      padding: 54px 24px;
+      text-align: center;
+      box-shadow: 0 16px 40px rgba(142, 74, 90, 0.06);
+    }
+
+    .cake-stage {
+      margin: 26px auto 16px;
+      width: 190px;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .candle-wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      margin-bottom: -4px;
+    }
+
+    .flame {
+      width: 16px;
+      height: 24px;
+      background: radial-gradient(circle at 50% 70%, #FFF9D2 10%, #FFB84D 60%, #F26A4B 100%);
+      border-radius: 50% 50% 50% 50% / 65% 65% 35% 35%;
+      box-shadow: 0 0 18px rgba(255, 184, 77, 0.85);
+      animation: flicker 0.9s infinite alternate ease-in-out;
+      transition: opacity 0.35s, transform 0.35s;
+    }
+
+    .flame.out { opacity: 0; transform: scale(0.2) translateY(-10px); animation: none; }
+
+    @keyframes flicker {
+      0% { transform: scale(1) rotate(-2deg); }
+      100% { transform: scale(1.08) rotate(3deg); }
+    }
+
+    .candle-stick {
+      width: 10px;
+      height: 36px;
+      background: repeating-linear-gradient(45deg, #FFF, #FFF 5px, var(--blush-deep) 5px, var(--blush-deep) 10px);
+      border-radius: 4px 4px 0 0;
+    }
+
+    .cake-top {
+      width: 130px;
+      height: 36px;
+      margin: 0 auto;
+      background: #FBE4E8;
+      border-radius: 14px 14px 4px 4px;
+      border-bottom: 4px solid #F2C4CD;
+    }
+
+    .cake-bottom {
+      width: 166px;
+      height: 46px;
+      margin: 0 auto;
+      background: #FFF6E9;
+      border-radius: 10px 10px 14px 14px;
+      border: 1px solid #F0DFC8;
+    }
+
+    .cake-plate {
+      width: 196px;
+      height: 8px;
+      margin: 0 auto;
+      background: var(--line);
+      border-radius: 999px;
+    }
+
+    .wish-hint { font-size: 0.88rem; color: var(--rose-ink); font-weight: 500; margin-top: 14px; }
+
+    .envelope-area {
+      margin-top: 32px;
+      display: none;
+      flex-direction: column;
+      align-items: center;
+    }
+    .envelope-area.visible { display: flex; animation: fadeUp 0.6s ease forwards; }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(14px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .envelope-btn {
+      background: var(--blush);
+      border: 1.5px solid var(--blush-deep);
+      border-radius: 20px;
+      padding: 22px 34px;
+      cursor: pointer;
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .wax-seal {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: var(--rose-ink);
+      color: #FFFDF9;
+      display: grid;
+      place-items: center;
+      font-size: 1.1rem;
+    }
+
+    .envelope-label {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 1.35rem;
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(59, 48, 52, 0.45);
+      -webkit-backdrop-filter: blur(6px);
+      backdrop-filter: blur(6px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 100;
+    }
+    .modal-backdrop.open { display: flex; }
+
+    .letter-paper {
+      background: #FFFDF9;
+      border: 1px solid var(--line);
+      border-radius: 24px;
+      max-width: 520px;
+      width: 100%;
+      max-height: 85vh;
+      overflow-y: auto;
+      padding: 36px 28px;
+      position: relative;
+      box-shadow: 0 24px 60px rgba(59, 48, 52, 0.22);
+      text-align: left;
+    }
+
+    .close-modal {
+      position: absolute;
+      top: 18px;
+      right: 20px;
+      background: var(--cream-soft);
+      border: 1px solid var(--line);
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      cursor: pointer;
+      color: var(--muted);
+      font-size: 1rem;
+    }
+
+    .letter-date {
+      font-size: 0.74rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--blush-deep);
+      font-weight: 600;
+      margin-bottom: 8px;
+    }
+
+    .letter-paper h3 {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 1.95rem;
+      margin-bottom: 16px;
+      color: var(--rose-ink);
+    }
+
+    .letter-body {
+      font-size: 0.97rem;
+      line-height: 1.85;
+      color: var(--ink);
+      white-space: pre-line;
+      margin-bottom: 22px;
+    }
+
+    .letter-sign {
+      font-family: 'Caveat', cursive;
+      font-size: 1.65rem;
+      color: var(--rose-ink);
+    }
+
+    footer {
+      text-align: center;
+      padding: 30px 20px 60px;
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+
+    #confettiCanvas {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 90;
+    }
+  </style>
+</head>
+<body>
+
+  <canvas id="confettiCanvas"></canvas>
+
+  <div class="doodle d1">🐥</div>
+  <div class="doodle d2">🎈</div>
+  <div class="doodle d3">✨</div>
+  <div class="doodle d4">🫶🏻</div>
+
+  <nav>
+    <div class="nav-pill">
+      <a href="#favourites">Our Things</a>
+      <a href="#prescription">Rx • 20</a>
+      <a href="#moods">4, 3, 2, 1</a>
+      <a href="#vouchers">Vouchers</a>
+      <a href="#openwhen">Open When</a>
+      <a href="#wish">Wish</a>
+    </div>
+  </nav>
+
+  <header class="hero">
+    <div class="badge">Chapter Twenty • For Fakir 🎈</div>
+    <h1>HAPPIE BIRTHDAY <span>DR. MIMANSHA KULDEEP 🎈🐥</span></h1>
+    <p>A tiny, cozy corner of the internet made just for you—filled with our inside jokes, favourite rituals, and every wish I have for you as you step into 20.</p>
+    <a href="#favourites" class="hero-btn">Unwrap your day ↓</a>
+  </header>
+
+  <section id="favourites">
+    <div class="section-header">
+      <div class="section-eyebrow">Only We Understand</div>
+      <h2>Our Little Things</h2>
+      <p>Tap any card to flip it open for a birthday wish.</p>
+    </div>
+    <div class="fav-grid" id="favGrid"></div>
+    <div class="quote-card">
+      <div class="quote-mark">✦</div>
+      <div class="quote-text">“If life ever gives me another chance to be your best friend again, I’d say yes without a single thought—every single time.”</div>
+      <div class="quote-sub">Always Your Best Friend • 🐥🫶🏻</div>
+    </div>
+  </section>
+
+  <section id="prescription">
+    <div class="section-header">
+      <div class="section-eyebrow">Doctor’s Orders</div>
+      <h2>Dr. Mimansha’s Year 20 Prescription</h2>
+      <p>Tap each mandatory daily dosage to check it off.</p>
+    </div>
+    <div class="rx-card">
+      <div class="rx-top">
+        <div class="rx-symbol">Rx</div>
+        <div class="rx-stamp">Rx • Chapter 20</div>
+      </div>
+      <div class="rx-meta">
+        <strong>Patient:</strong> Dr. Mimansha Kuldeep (Fakir 🐥) &nbsp;•&nbsp; <strong>Refills:</strong> Unlimited
+      </div>
+      <div class="rx-list">
+        <div class="rx-item" onclick="this.classList.toggle('taken')">
+          <div class="rx-check">✓</div>
+          <div class="rx-dose">1× long chugali call (mandatory daily minimum)</div>
+        </div>
+        <div class="rx-item" onclick="this.classList.toggle('taken')">
+          <div class="rx-check">✓</div>
+          <div class="rx-dose">Unlimited passenger-seat privileges</div>
+        </div>
+        <div class="rx-item" onclick="this.classList.toggle('taken')">
+          <div class="rx-check">✓</div>
+          <div class="rx-dose">Zero overthinking after 11:00 PM</div>
+        </div>
+        <div class="rx-item" onclick="this.classList.toggle('taken')">
+          <div class="rx-check">✓</div>
+          <div class="rx-dose">Endless Bherrryy Good days</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="moods">
+    <div class="mood-box">
+      <div class="section-eyebrow">Fakir’s Iconic Dictionary</div>
+      <h2 style="font-family:'Cormorant Garamond',Georgia,serif; font-size:clamp(2.1rem,5vw,2.9rem); margin-bottom:8px;">Counting… 4, 3, 2, 1 🫶🏻</h2>
+      <p style="color:var(--muted); font-size:0.94rem; margin-bottom:22px;">Tap the button to count down and reveal one of your classic moods.</p>
+      <button class="countdown-btn" id="countdownBtn" onclick="triggerCountdown(event)">Tap for 4, 3, 2, 1 🫶🏻</button>
+      <div class="mood-stage">
+        <div class="mood-phrase" id="moodPhrase">“Bherrryy Good” ✨</div>
+        <div class="mood-reply" id="moodReply">Tap the button above to cycle through all your iconic lines!</div>
+      </div>
+      <div class="remind-wrap">
+        <div class="remind-label">Things That Instantly Remind Me About You</div>
+        <div class="pill-cloud">
+          <span class="remind-pill">When I have crazy gossip or tea for you ☕</span>
+          <span class="remind-pill">Little yellow chicks 🐥</span>
+          <span class="remind-pill">An empty passenger seat 🚗</span>
+          <span class="remind-pill">Hearing “Bherrryy Good” ✨</span>
+          <span class="remind-pill">Counting 4, 3, 2, 1 🫶🏻</span>
+          <span class="remind-pill">Late-night chugali calls 📞</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="vouchers">
+    <div class="section-header">
+      <div class="section-eyebrow">Redeemable Anytime</div>
+      <h2>Best Friend Vouchers</h2>
+      <p>Tap any coupon to claim it whenever you need.</p>
+    </div>
+    <div class="voucher-grid" id="voucherGrid"></div>
+  </section>
+
+  <section id="openwhen">
+    <div class="section-header">
+      <div class="section-eyebrow">For After Your Birthday</div>
+      <h2>Open When…</h2>
+      <p>Little envelopes saved for the days you need them most.</p>
+    </div>
+    <div class="open-when-grid" id="openWhenGrid"></div>
+  </section>
+
+  <section id="contract">
+    <div class="contract-card">
+      <div class="contract-badge">Official Best Friend Renewal • Year 20</div>
+      <h2>Forever Friendship Contract</h2>
+      <p class="contract-terms">
+        By turning 20 today, <strong>Dr. Mimansha Kuldeep (Fakir 🐥)</strong> hereby renews her best-friend status for another year.<br /><br />
+        <em>“You cannot cancel this subscription. You are stuck with me for forever. Now. You have to deal with me.”</em>
+      </p>
+      <button class="sign-btn" id="signBtn" onclick="signContract()">Tap to Sign ✦</button>
+      <div class="signature-box" id="signatureBox">
+        <div class="signature-script">Signed: Dr. Mimansha Kuldeep 🐥</div>
+        <div style="font-size:0.75rem; color:var(--muted); margin-top:4px;">Locked in for forever • Zero cancellations allowed 🫶🏻</div>
+      </div>
+    </div>
+  </section>
+
+  <section id="memories">
+    <div class="polaroid-wrap">
+      <div class="section-header">
+        <div class="section-eyebrow">Little Snapshots</div>
+        <h2>Our Polaroid Corner</h2>
+        <p>Tap any frame to take a closer look.</p>
+      </div>
+      <div class="polaroid-grid" id="polaroidGrid"></div>
+    </div>
+  </section>
+
+  <section id="wish">
+    <div class="finale-box">
+      <div class="section-eyebrow">Chapter 20 Begins</div>
+      <h2 style="font-family:'Cormorant Garamond',Georgia,serif; font-size:clamp(2.1rem,5vw,3rem); margin-bottom:8px;">Make a Birthday Wish</h2>
+      <p style="color:var(--muted); font-size:0.95rem;">Count 4, 3, 2, 1… close your eyes, make your wish for 20, and tap the candle.</p>
+      <div class="cake-stage" id="cakeStage" onclick="blowCandle()">
+        <div class="candle-wrap">
+          <div class="flame" id="flame"></div>
+          <div class="candle-stick"></div>
+        </div>
+        <div class="cake-top"></div>
+        <div class="cake-bottom"></div>
+        <div class="cake-plate"></div>
+      </div>
+      <div class="wish-hint" id="wishHint">Tap the flame to blow it out ✨</div>
+      <div class="envelope-area" id="envelopeArea">
+        <button class="envelope-btn" onclick="openMainLetter()">
+          <div class="wax-seal">🐥</div>
+          <div class="envelope-label">Open Your Birthday Letter</div>
+          <span style="font-size:0.75rem; color:var(--rose-ink);">Tap to break the seal</span>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    Made with love for Dr. Mimansha's 20th • Bherrryy Good Year Ahead 🎈🐥
+  </footer>
+
+  <div class="modal-backdrop" id="letterModal" onclick="closeModalOnBackdrop(event, 'letterModal')">
+    <div class="letter-paper">
+      <button class="close-modal" onclick="closeModal('letterModal')">✕</button>
+      <div class="letter-date" id="modalEyebrow">Happie 20th Birthday</div>
+      <h3 id="letterHeading">Dearest Fakir 🐥,</h3>
+      <div class="letter-body" id="letterBody"></div>
+      <div class="letter-sign" id="letterSign">Forever cheering you on 🎈🐥</div>
+    </div>
+  </div>
+
+  <div class="modal-backdrop" id="polaroidModal" onclick="closeModalOnBackdrop(event, 'polaroidModal')">
+    <div class="letter-paper" style="max-width:400px; text-align:center;">
+      <button class="close-modal" onclick="closeModal('polaroidModal')">✕</button>
+      <div class="polaroid-photo" id="modalPhoto" style="height:260px; border-radius:14px; margin-bottom:16px;"></div>
+      <div class="polaroid-caption" id="modalCaption" style="font-size:1.6rem;"></div>
+      <p id="modalNote" style="color:var(--muted); font-size:0.9rem; margin-top:8px;"></p>
+    </div>
+  </div>
+
+  <script>
+    const FAVOURITE_THINGS = [
+      {
+        emoji: "🚗",
+        title: "The Passenger Seat",
+        tag: "Her signature quirk",
+        wish: "Officially reserved for you forever—you handle the music and the vibes, and may every ride in your 20s come with green lights and the best views."
+      },
+      {
+        emoji: "📞",
+        title: "Endless Calls & Chugali",
+        tag: "Our favourite ritual",
+        wish: "Here’s to a thousand more hours of nonstop calls, zero-filter chugali sessions, and laughing over the most random things until way past midnight."
+      },
+      {
+        emoji: "✨",
+        title: "“Bherrryy Good”",
+        tag: "Certified inside joke",
+        wish: "May your 20th year be nothing less than Bherrryy Good—full of big wins, soft days, and every single dream coming true, Dr. Mimansha."
+      },
+      {
+        emoji: "🫶🏻",
+        title: "Counting… 4, 3, 2, 1",
+        tag: "Our little thing",
+        wish: "4, 3, 2, 1 🫶🏻 — no matter how fast time flies, some moments and people stay your favourite forever. Happie 20th, Fakir!"
+      }
+    ];
+
+    const FAKIR_MOODS = [
+      { phrase: "“Rondruuu” 🥺", reply: "And yet I’m still handing you tissues and listening to the whole story 🐥" },
+      { phrase: "“Chidchidiii” 😤", reply: "Cute even when annoyed—10/10 entertainment every single time ✨" },
+      { phrase: "“Muhhh bana lo” 🙄", reply: "Signature face activated, still my favourite human 🫶🏻" },
+      { phrase: "“Muhh fula lo” 🐡", reply: "Maximum puffiness achieved—now tell me everything on call 📞" },
+      { phrase: "“Gussaa aarh merko” 🔥", reply: "Danger zone! Deploying snacks, passenger-seat privileges & chugali immediately." },
+      { phrase: "“Maar dungi” 👊🏻", reply: "Empty threat #4,321—we both know you’re actually a softie 🐥" },
+      { phrase: "“Bhaaggg” 🏃🏻‍♀️", reply: "Translation: “Don’t go anywhere, stay on the call and listen to me” 🎈" },
+      { phrase: "“Chup” 🤫", reply: "Paused for 2 seconds before continuing the exact same story 😂" },
+      { phrase: "“Idc” 💅🏻", reply: "The biggest lie ever told—you care the most and that’s why you’re the best 🌷" }
+    ];
+
+    const VOUCHERS = [
+      {
+        code: "VOUCHER • 01",
+        title: "One Free Late-Night Rant Call",
+        desc: "Zero judgment, unlimited minutes, 100% taking your side no matter what."
+      },
+      {
+        code: "VOUCHER • 02",
+        title: "Anytime Chugali Session",
+        desc: "Emergency crazy gossip & tea pass—valid 24/7, drop everything immediately."
+      },
+      {
+        code: "VOUCHER • 03",
+        title: "Permanent Passenger Seat Pass",
+        desc: "Lifetime VIP reservation. Full DJ control and snack privileges included."
+      },
+      {
+        code: "VOUCHER • 04",
+        title: "Therapy Payment: Cash, Cheque, or Card?",
+        desc: "Overthinking & life-advice session—spoiler: always 100% free for Fakir 🐥"
+      }
+    ];
+
+    const OPEN_WHEN_NOTES = [
+      {
+        icon: "🩺",
+        label: "Open when med / college stress hits",
+        eyebrow: "Open When • Study & Med Stress",
+        heading: "Take a breath, Dr. Mimansha 🩺",
+        body: "Pause for five minutes, drink a glass of water, and remind yourself how far you’ve already come.\n\nYou’ve survived 100% of your hardest study days so far, and you are going to make an incredible doctor. Close the books for a quick break and call me if you need to rant—no pressure, no overthinking.",
+        sign: "Always rooting for you 🐥"
+      },
+      {
+        icon: "🎈",
+        label: "Open when you need a reminder of how proud I am of you",
+        eyebrow: "Open When • You Need a Reminder",
+        heading: "Always and forever my fakir 🎈",
+        body: "Always and forever my fakir 🎈 I will always clap the loudest so you can’t hear who doesn’t.\n\nNo matter how big the room gets or how tough a day feels, you will always have someone in your corner celebrating every tiny step and every huge milestone with you.",
+        sign: "Clapping the loudest, forever 🫶🏻"
+      },
+      {
+        icon: "🐥",
+        label: "Open when you’re feeling ‘Rondruuu’ or ‘Chidchidiii’",
+        eyebrow: "Open When • Bad Mood Alert",
+        heading: "Okay, muhh fula lo for two minutes 🐥",
+        body: "Let it all out—say “gussaa aarh merko”, say “bhaaggg”, say “idc”—and then dial my number.\n\nWhether you need distraction, terrible jokes, or a full chugali session to fix your mood, you never have to carry a rough day alone.",
+        sign: "On call whenever you say 4, 3, 2, 1 📞"
+      }
+    ];
+
+    const POLAROIDS = [
+      { emoji: "🐥", imageUrl: "", caption: "Favourite human 🐥", note: "Always the brightest energy in every room." },
+      { emoji: "🎈", imageUrl: "", caption: "Core memories ✨", note: "Laughing until we couldn't breathe." },
+      { emoji: "📞", imageUrl: "", caption: "Endless calls 🫶🏻", note: "Every ordinary day feels better with you around." },
+      { emoji: "🩺", imageUrl: "", caption: "Dr. Mimansha • 20!", note: "So proud of everything you are becoming." }
+    ];
+
+    const BIRTHDAY_LETTER = {
+      eyebrow: "Happie 20th Birthday",
+      heading: "Dearest Fakir 🐥,",
+      body: "Happie 20th Birthday, Dr. Mimansha!\n\nWelcome to your twenties. I wanted to build a tiny, cozy space filled with our little inside jokes and favourite rituals just to remind you how genuinely special you are.\n\nFrom reserving the passenger seat to endless calls, crazy tea, and chugali sessions, thank you for making every ordinary day feel lighter and happier. If life ever gives me another chance to be your best friend again, I’d say yes without a single thought.\n\nAlways and forever my fakir 🎈 I will always clap the loudest so you can’t hear who doesn’t.\n\n4, 3, 2, 1 🫶🏻 — here’s to a Bherrryy Good year ahead!",
+      sign: "Forever cheering you on 🎈🐥"
+    };
+
+    function initPage() {
+      const favGrid = document.getElementById("favGrid");
+      FAVOURITE_THINGS.forEach(item => {
+        const card = document.createElement("div");
+        card.className = "flip-card";
+        card.onclick = () => card.classList.toggle("flipped");
+        card.innerHTML =
+          '<div class="flip-inner">' +
+            '<div class="flip-front">' +
+              '<div class="fav-emoji">' + item.emoji + '</div>' +
+              '<div class="fav-title">' + item.title + '</div>' +
+              '<div class="fav-tag">' + item.tag + ' • Tap to flip</div>' +
+            '</div>' +
+            '<div class="flip-back">' +
+              '<p>' + item.wish + '</p>' +
+              '<span>✦ Birthday Wish ✦</span>' +
+            '</div>' +
+          '</div>';
+        favGrid.appendChild(card);
+      });
+
+      const voucherGrid = document.getElementById("voucherGrid");
+      VOUCHERS.forEach(v => {
+        const card = document.createElement("div");
+        card.className = "voucher";
+        card.onclick = () => {
+          card.classList.toggle("claimed");
+          const btn = card.querySelector(".voucher-btn");
+          btn.textContent = card.classList.contains("claimed") ? "Claimed ✦" : "Tap to Claim";
+        };
+        card.innerHTML =
+          '<div>' +
+            '<div class="voucher-head"><span>' + v.code + '</span><span>Valid Forever</span></div>' +
+            '<h3>' + v.title + '</h3>' +
+            '<p>' + v.desc + '</p>' +
+          '</div>' +
+          '<div class="voucher-btn">Tap to Claim</div>';
+        voucherGrid.appendChild(card);
+      });
+
+      const openWhenGrid = document.getElementById("openWhenGrid");
+      OPEN_WHEN_NOTES.forEach((note, idx) => {
+        const card = document.createElement("div");
+        card.className = "mini-env";
+        card.onclick = () => openNoteModal(OPEN_WHEN_NOTES[idx]);
+        card.innerHTML =
+          '<div class="mini-seal">' + note.icon + '</div>' +
+          '<h3>' + note.label + '</h3>' +
+          '<span>Tap to open 💌</span>';
+        openWhenGrid.appendChild(card);
+      });
+
+      const polaroidGrid = document.getElementById("polaroidGrid");
+      POLAROIDS.forEach((p, idx) => {
+        const card = document.createElement("div");
+        card.className = "polaroid";
+        card.onclick = () => openPolaroid(idx);
+        const media = p.imageUrl
+          ? '<img src="' + p.imageUrl + '" alt="' + p.caption + '">'
+          : '<span>' + p.emoji + '</span>';
+        card.innerHTML =
+          '<div class="polaroid-photo">' + media + '</div>' +
+          '<div class="polaroid-caption">' + p.caption + '</div>';
+        polaroidGrid.appendChild(card);
+      });
+    }
+
+    if (document.readyState === "loading") {
+      document.addEventListener("DOMContentLoaded", initPage);
+    } else {
+      initPage();
+    }
+
+    let moodIndex = -1;
+    let counting = false;
+
+    function triggerCountdown(e) {
+      if (counting) return;
+      counting = true;
+      const btn = document.getElementById("countdownBtn");
+      const phraseEl = document.getElementById("moodPhrase");
+      const replyEl = document.getElementById("moodReply");
+      const steps = ["4…", "3…", "2…", "1… 🫶🏻"];
+      let step = 0;
+      btn.textContent = steps[0];
+
+      const timer = setInterval(() => {
+        step++;
+        if (step < steps.length) {
+          btn.textContent = steps[step];
+        } else {
+          clearInterval(timer);
+          moodIndex = (moodIndex + 1) % FAKIR_MOODS.length;
+          phraseEl.textContent = FAKIR_MOODS[moodIndex].phrase;
+          replyEl.textContent = FAKIR_MOODS[moodIndex].reply;
+          btn.textContent = "Tap again • 4, 3, 2, 1 🫶🏻";
+          counting = false;
+          spawnHearts(e);
+        }
+      }, 260);
+    }
+
+    function spawnHearts(e) {
+      const icons = ["🐥", "🫶🏻", "🎈", "✨"];
+      const baseX = e && e.clientX ? e.clientX : window.innerWidth / 2;
+      const baseY = e && e.clientY ? e.clientY : window.innerHeight / 2;
+      for (let i = 0; i < 10; i++) {
+        const el = document.createElement("div");
+        el.className = "pop-emoji";
+        el.textContent = icons[i % icons.length];
+        el.style.left = (baseX + (Math.random() - 0.5) * 180) + "px";
+        el.style.top = (baseY + (Math.random() - 0.5) * 40) + "px";
+        document.body.appendChild(el);
+        setTimeout(() => el.remove(), 1500);
+      }
+    }
+
+    let contractSigned = false;
+    function signContract() {
+      if (contractSigned) return;
+      contractSigned = true;
+      document.getElementById("signatureBox").classList.add("signed");
+      document.getElementById("signBtn").textContent = "Subscription Locked Forever ✦";
+      launchConfetti();
+    }
+
+    function openPolaroid(idx) {
+      const p = POLAROIDS[idx];
+      const modalPhoto = document.getElementById("modalPhoto");
+      modalPhoto.innerHTML = p.imageUrl
+        ? '<img src="' + p.imageUrl + '" alt="' + p.caption + '">'
+        : '<span style="font-size:3.5rem;">' + p.emoji + '</span>';
+      document.getElementById("modalCaption").textContent = p.caption;
+      document.getElementById("modalNote").textContent = p.note;
+      document.getElementById("polaroidModal").classList.add("open");
+    }
+
+    function openNoteModal(noteObj) {
+      document.getElementById("modalEyebrow").textContent = noteObj.eyebrow;
+      document.getElementById("letterHeading").textContent = noteObj.heading;
+      document.getElementById("letterBody").textContent = noteObj.body;
+      document.getElementById("letterSign").textContent = noteObj.sign;
+      document.getElementById("letterModal").classList.add("open");
+    }
+
+    function openMainLetter() {
+      openNoteModal(BIRTHDAY_LETTER);
+    }
+
+    function closeModal(id) {
+      document.getElementById(id).classList.remove("open");
+    }
+
+    function closeModalOnBackdrop(e, id) {
+      if (e.target.id === id) closeModal(id);
+    }
+
+    let candleBlown = false;
+    function blowCandle() {
+      if (candleBlown) return;
+      candleBlown = true;
+      document.getElementById("flame").classList.add("out");
+      document.getElementById("wishHint").textContent = "4, 3, 2, 1… Wish made! Look what appeared below 💌";
+      document.getElementById("envelopeArea").classList.add("visible");
+      launchConfetti();
+    }
+
+    function launchConfetti() {
+      const canvas = document.getElementById("confettiCanvas");
+      const ctx = canvas.getContext("2d");
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+      const colors = ["#F8DDE2", "#E598A8", "#FCECC9", "#FAD2E1", "#CDEAC0", "#FFF1E6"];
+      const pieces = Array.from({ length: 95 }, () => ({
+        x: Math.random() * canvas.width,
+        y: -20 - Math.random() * 200,
+        r: 4 + Math.random() * 5,
+        c: colors[Math.floor(Math.random() * colors.length)],
+        vx: -2 + Math.random() * 4,
+        vy: 2.5 + Math.random() * 3.5,
+        rot: Math.random() * Math.PI
+      }));
+      let frames = 0;
+      function draw() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        pieces.forEach(p => {
+          p.x += p.vx;
+          p.y += p.vy;
+          p.rot += 0.05;
+          ctx.save();
+          ctx.translate(p.x, p.y);
+          ctx.rotate(p.rot);
+          ctx.fillStyle = p.c;
+          ctx.fillRect(-p.r, -p.r / 2, p.r * 2, p.r);
+          ctx.restore();
+        });
+        frames++;
+        if (frames < 190) requestAnimationFrame(draw);
+        else ctx.clearRect(0, 0, canvas.width, canvas.height);
+      }
+      draw();
+    }
+  </script>
+</body>
+</html>
