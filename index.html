@@ -204,6 +204,7 @@
       font-size: 0.94rem;
     }
 
+    /* 1. Our Little Things Flip Cards */
     .fav-grid {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -296,7 +297,7 @@
 
     .quote-card {
       max-width: 760px;
-      margin: 38px auto 0;
+      margin: 34px auto 0;
       background: linear-gradient(135deg, #FFFDF9 0%, #FDF2F4 100%);
       border: 1px solid var(--line);
       border-radius: 28px;
@@ -309,8 +310,8 @@
     .quote-text {
       font-family: 'Cormorant Garamond', Georgia, serif;
       font-style: italic;
-      font-size: clamp(1.45rem, 3.6vw, 2.1rem);
-      line-height: 1.45;
+      font-size: clamp(1.42rem, 3.6vw, 2.05rem);
+      line-height: 1.48;
       color: var(--ink);
       margin-bottom: 14px;
     }
@@ -322,6 +323,163 @@
       color: var(--rose-ink);
     }
 
+    .heart-note-card {
+      max-width: 760px;
+      margin: 24px auto 0;
+      background: var(--card);
+      border: 1px solid var(--blush-deep);
+      border-radius: 28px;
+      padding: 34px 28px;
+      text-align: center;
+      box-shadow: 0 12px 30px rgba(142, 74, 90, 0.06);
+    }
+
+    .heart-note-body {
+      font-size: 1rem;
+      line-height: 1.85;
+      color: var(--ink);
+      max-width: 600px;
+      margin: 12px auto 16px;
+    }
+
+    /* 2. Future Doctor ID & Manifestation Card */
+    .doctor-card {
+      max-width: 680px;
+      margin: 0 auto;
+      background: linear-gradient(145deg, #FFFFFF 0%, #FFF7F8 100%);
+      border: 1.5px solid var(--blush-deep);
+      border-radius: 30px;
+      padding: 36px 28px;
+      box-shadow: 0 16px 40px rgba(142, 74, 90, 0.07);
+      text-align: center;
+    }
+
+    .doctor-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      padding-bottom: 18px;
+      border-bottom: 1px solid var(--line);
+      margin-bottom: 24px;
+    }
+
+    .doctor-tag {
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    .class-pill {
+      background: var(--blush);
+      color: var(--rose-ink);
+      font-size: 0.76rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 6px 15px;
+      border-radius: 999px;
+    }
+
+    .doctor-avatar {
+      width: 74px;
+      height: 74px;
+      margin: 0 auto 14px;
+      border-radius: 50%;
+      background: var(--cream-soft);
+      border: 1px solid var(--line);
+      display: grid;
+      place-items: center;
+      font-size: 2.2rem;
+    }
+
+    .doctor-name {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: clamp(1.9rem, 4.5vw, 2.5rem);
+      font-weight: 600;
+      color: var(--ink);
+      margin-bottom: 4px;
+    }
+
+    .doctor-subtitle {
+      font-family: 'Caveat', cursive;
+      font-size: 1.55rem;
+      color: var(--rose-ink);
+      margin-bottom: 22px;
+    }
+
+    .doctor-meta-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+      max-width: 500px;
+      margin: 0 auto 24px;
+    }
+    @media (max-width: 520px) {
+      .doctor-meta-grid { grid-template-columns: 1fr; }
+    }
+
+    .doctor-meta-item {
+      background: var(--cream-soft);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 12px 14px;
+    }
+
+    .doctor-meta-item span {
+      display: block;
+      font-size: 0.7rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 2px;
+    }
+
+    .doctor-meta-item strong {
+      font-size: 0.92rem;
+      color: var(--ink);
+    }
+
+    .manifest-btn {
+      background: var(--rose-ink);
+      color: #FFFDF9;
+      border: none;
+      font-family: inherit;
+      font-size: 0.92rem;
+      font-weight: 600;
+      padding: 13px 30px;
+      border-radius: 999px;
+      cursor: pointer;
+      box-shadow: 0 10px 24px rgba(142, 74, 90, 0.2);
+      transition: transform 0.2s;
+    }
+    .manifest-btn:active { transform: scale(0.97); }
+
+    .manifest-result {
+      margin-top: 20px;
+      background: var(--cream-soft);
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      padding: 16px 20px;
+      font-size: 0.93rem;
+      color: var(--ink);
+      line-height: 1.65;
+    }
+
+    .manifest-count {
+      margin-top: 10px;
+      font-size: 0.76rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--rose-ink);
+    }
+
+    /* 3. Prescription Pad */
     .rx-card {
       max-width: 680px;
       margin: 0 auto;
@@ -396,6 +554,7 @@
     .rx-item.taken .rx-dose { text-decoration: line-through; opacity: 0.65; }
     .rx-dose { font-size: 0.95rem; font-weight: 500; color: var(--ink); }
 
+    /* 4. Interactive 4, 3, 2, 1 & Moods + Titles */
     .mood-box {
       max-width: 760px;
       margin: 0 auto;
@@ -474,6 +633,7 @@
       font-weight: 500;
     }
 
+    /* 5. Vouchers */
     .voucher-grid {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -537,6 +697,7 @@
     }
     .voucher.claimed .voucher-btn { background: var(--rose-ink); color: #FFFDF9; }
 
+    /* 6. Open When */
     .open-when-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
@@ -577,6 +738,7 @@
 
     .mini-env span { font-size: 0.76rem; color: var(--rose-ink); font-weight: 500; }
 
+    /* 7. Contract */
     .contract-card {
       max-width: 720px;
       margin: 0 auto;
@@ -643,6 +805,7 @@
       color: var(--rose-ink);
     }
 
+    /* 8. Polaroids */
     .polaroid-wrap {
       background: var(--cream-soft);
       border: 1px solid var(--line);
@@ -697,6 +860,7 @@
       margin-top: 12px;
     }
 
+    /* 9. Candle Finale */
     .finale-box {
       background: var(--card);
       border: 1px solid var(--line);
@@ -815,6 +979,7 @@
       color: var(--ink);
     }
 
+    /* Modals */
     .modal-backdrop {
       position: fixed;
       inset: 0;
@@ -914,6 +1079,7 @@
   <nav>
     <div class="nav-pill">
       <a href="#favourites">Our Things</a>
+      <a href="#manifest">MBBS 2026</a>
       <a href="#prescription">Rx • 20</a>
       <a href="#moods">4, 3, 2, 1</a>
       <a href="#vouchers">Vouchers</a>
@@ -923,9 +1089,9 @@
   </nav>
 
   <header class="hero">
-    <div class="badge">Chapter Twenty • For Fakir 🎈</div>
+    <div class="badge">Chapter Twenty • Always My Pretty-fect Girl 🎈</div>
     <h1>HAPPIE BIRTHDAY <span>DR. MIMANSHA KULDEEP 🎈🐥</span></h1>
-    <p>A tiny, cozy corner of the internet made just for you—filled with our inside jokes, favourite rituals, and every wish I have for you as you step into 20.</p>
+    <p>A tiny, cozy corner of the internet made just for you, filled with our inside jokes, favourite rituals, and every wish I have for you as you step into 20.</p>
     <a href="#favourites" class="hero-btn">Unwrap your day ↓</a>
   </header>
 
@@ -936,10 +1102,55 @@
       <p>Tap any card to flip it open for a birthday wish.</p>
     </div>
     <div class="fav-grid" id="favGrid"></div>
+
     <div class="quote-card">
       <div class="quote-mark">✦</div>
-      <div class="quote-text">“If life ever gives me another chance to be your best friend again, I’d say yes without a single thought—every single time.”</div>
-      <div class="quote-sub">Always Your Best Friend • BMW &amp; Fakir 🫶🏻</div>
+      <div class="quote-text">“If life ever gives me another chance to be your best friend again, I’d say yes without a single thought, every single time.”</div>
+      <div class="quote-sub">Always My Pretty-fect Girl • BMW &amp; Fakir 🫶🏻</div>
+    </div>
+
+    <div class="heart-note-card">
+      <div class="section-eyebrow">From My Heart • Always</div>
+      <div class="heart-note-body">
+        “Even if you don’t consider me anything, for me you are always my #1. I am always proud of youhh for everything you are, and I will always pray for youhh. Stay strong just like you always do, and please don’t ever think I don’t care. I will always need you 🫶🏻”
+      </div>
+      <div class="quote-sub">Always Your #1 Supporter • BMW 🐥</div>
+    </div>
+  </section>
+
+  <section id="manifest">
+    <div class="section-header">
+      <div class="section-eyebrow">Future Doctor Manifestation</div>
+      <h2>White Coat Loading…</h2>
+      <p>Tap below whenever you need an instant NEET 2026 good-luck boost.</p>
+    </div>
+
+    <div class="doctor-card">
+      <div class="doctor-header">
+        <span class="doctor-tag">Future Doctor Pass</span>
+        <span class="class-pill">MBBS • Class of 2026</span>
+      </div>
+      <div class="doctor-avatar">🩺</div>
+      <div class="doctor-name">Dr. Mimansha Kuldeep</div>
+      <div class="doctor-subtitle">Always my Pretty-fect Girl ✨</div>
+
+      <div class="doctor-meta-grid">
+        <div class="doctor-meta-item">
+          <span>Target</span>
+          <strong>NEET 2026 Victory 🧿</strong>
+        </div>
+        <div class="doctor-meta-item">
+          <span>Blessing Status</span>
+          <strong>Ashirwaad Active ✨🫷🏻</strong>
+        </div>
+      </div>
+
+      <button class="manifest-btn" onclick="triggerManifest(event)">Tap to Manifest 🧿✨</button>
+
+      <div class="manifest-result" id="manifestText">
+        Dr. Mimansha Kuldeep, MBBS • Class of 2026. This time you win, because seeing you win is also a win for me 🎈
+      </div>
+      <div class="manifest-count" id="manifestCount">Manifested 1 time ✨</div>
     </div>
   </section>
 
@@ -992,6 +1203,7 @@
       <div class="remind-wrap">
         <div class="remind-label">All Her Official Titles (My Fav Headache Edition)</div>
         <div class="pill-cloud">
+          <span class="remind-pill highlight">Always My Pretty-fect Girl ✨</span>
           <span class="remind-pill highlight">Rondru 🥺</span>
           <span class="remind-pill highlight">Chepti 🐥</span>
           <span class="remind-pill highlight">Sar Dard (My Fav Headache) 🤕</span>
@@ -1087,7 +1299,7 @@
   </section>
 
   <footer>
-    Made with love for Fakir's 20th • Always BMW &amp; Fakir 🎈🐥🫶🏻
+    Made with love for Fakir's 20th • Always My Pretty-fect Girl 🎈🐥🫶🏻
   </footer>
 
   <div class="modal-backdrop" id="letterModal" onclick="closeModalOnBackdrop(event, 'letterModal')">
@@ -1115,7 +1327,7 @@
         emoji: "🚗",
         title: "The Passenger Seat",
         tag: "Her signature quirk",
-        wish: "Officially reserved for you forever—you handle the music and the vibes, and may every ride in your 20s come with green lights and the best views."
+        wish: "Officially reserved for you forever. You handle the music and the vibes, and may every ride in your 20s come with green lights and the best views."
       },
       {
         emoji: "📞",
@@ -1127,24 +1339,31 @@
         emoji: "✨",
         title: "“Bherrryy Good”",
         tag: "Certified inside joke",
-        wish: "May your 20th year be nothing less than Bherrryy Good—full of big wins, soft days, and every single dream coming true, Dr. Mimansha."
+        wish: "May your 20th year be nothing less than Bherrryy Good, full of big wins, soft days, and every single dream coming true, Dr. Mimansha."
       },
       {
         emoji: "🫶🏻",
         title: "Counting… 4, 3, 2, 1",
         tag: "Our little thing",
-        wish: "4, 3, 2, 1 🫶🏻 — no matter how fast time flies, some moments and people stay your favourite forever. Happie 20th, Fakir!"
+        wish: "4, 3, 2, 1 🫶🏻 No matter how fast time flies, some moments and people stay your favourite forever. Happie 20th, Fakir!"
       }
     ];
 
+    const MANIFESTATIONS = [
+      "Dr. Mimansha Kuldeep, MBBS • Class of 2026. This time you win, because seeing you win is also a win for me 🎈",
+      "White coat, stethoscope, and that big dimple smile on result day. NEET 2026 is yours, Fakir 🩺🧿",
+      "Every late-night revision and every sacrifice is paying off. Always my Pretty-fect Girl, always a winner ✨",
+      "You already have my ashirwaad ✨🫷🏻 Walk into NEET 2026 calm, strong, and unstoppable 🫶🏻"
+    ];
+
     const FAKIR_MOODS = [
-      { phrase: "“Rondru” 🥺", reply: "Certified emotional baby who still acts tough—and if you ever cry, you already know who to call 😊" },
-      { phrase: "“Chepti” 🐥", reply: "Forever glued to my life with zero escape—stuck with each other for good 🫶🏻" },
+      { phrase: "“Rondru” 🥺", reply: "Certified emotional baby who still acts tough, and if you ever cry, you already know who to call 😊" },
+      { phrase: "“Chepti” 🐥", reply: "Forever glued to my life with zero escape, stuck with each other for good 🫶🏻" },
       { phrase: "“Sar Dard • My Fav Headache” 🤕", reply: "The only headache I’d happily deal with every single day without complaining ✨" },
       { phrase: "“Fhaatu” 🫣", reply: "Scaredy-cat over everything, brave only when picking arguments with me 😂" },
-      { phrase: "“Muhh Fulne Waali” 🐡", reply: "World champion at puffing her cheeks in 0.2 seconds—still pyaari lagti hai 🌷" },
+      { phrase: "“Muhh Fulne Waali” 🐡", reply: "World champion at puffing her cheeks in 0.2 seconds, still pyaari lagti hai 🌷" },
       { phrase: "“Akdu” 😤", reply: "Full attitude on the outside, 100% softie on the inside 🐥" },
-      { phrase: "“Dr. Mimansha Kuldeep” 🩺🎈", reply: "Future doctor, NEET 2026 winner in the making, and the girl who’s going to make everyone so proud ✨" }
+      { phrase: "“Always My Pretty-fect Girl” ✨", reply: "Dr. Mimansha Kuldeep, MBBS • Class of 2026, and the girl who’s going to make everyone so proud 🩺🎈" }
     ];
 
     const VOUCHERS = [
@@ -1156,7 +1375,7 @@
       {
         code: "VOUCHER • 02",
         title: "Anytime Chugali Session",
-        desc: "Emergency crazy gossip & tea pass—valid 24/7, drop everything immediately."
+        desc: "Emergency crazy gossip & tea pass, valid 24/7, drop everything immediately."
       },
       {
         code: "VOUCHER • 03",
@@ -1166,7 +1385,7 @@
       {
         code: "VOUCHER • 04",
         title: "Therapy Payment: Cash, Cheque, or Card?",
-        desc: "Overthinking & life-advice session—spoiler: always 100% free for Fakir 🐥"
+        desc: "Overthinking & life-advice session. Spoiler: always 100% free for Fakir 🐥"
       }
     ];
 
@@ -1176,7 +1395,7 @@
         label: "Open when NEET 2026 / study stress hits",
         eyebrow: "Open When • NEET 2026 & Med Stress",
         heading: "You’re going to win this time, Dr. Mimansha 🩺",
-        body: "Pause for five minutes, take a deep breath, and remember how hard you’ve worked for this.\n\nMore than anything, I pray you win this time—NEET 2026 is yours, because this time you truly need this and you deserve every bit of it. Seeing you win will always feel like a win for me too 🎈\n\nYou always have my ashirwaad ✨🫷🏻 Close the books for a quick break and call me whenever you need to rant.",
+        body: "Pause for five minutes, take a deep breath, and remember how hard you’ve worked for this.\n\nMore than anything, I pray you win this time. NEET 2026 is yours, because this time you truly need this and you deserve every bit of it. Seeing you win will always feel like a win for me too 🎈\n\nYou always have my ashirwaad ✨🫷🏻 Close the books for a quick break and call me whenever you need to rant.",
         sign: "Always rooting for you 🐥"
       },
       {
@@ -1184,7 +1403,7 @@
         label: "Open when you need a reminder of how proud I am of you",
         eyebrow: "Open When • You Need a Reminder",
         heading: "Always and forever my fakir 🎈",
-        body: "Always and forever my fakir 🎈 I will always clap the loudest so you can’t hear who doesn’t.\n\nYou are going to become the person who makes everyone—and obviously me—so proud. Keep smiling with that big dimple on your face, pyaari lagti hai 🤞🏻",
+        body: "Always and forever my fakir 🎈 I will always clap the loudest so you can’t hear who doesn’t.\n\nEven if you don’t consider me anything, for me you are always my #1. I am always proud of youhh for everything you are, and I will always pray for youhh. Keep smiling with that big dimple on your face, pyaari lagti hai 🤞🏻",
         sign: "Clapping the loudest, forever 🫶🏻"
       },
       {
@@ -1192,22 +1411,22 @@
         label: "Open when you’re feeling low or want to cry",
         eyebrow: "Open When • Bad Mood Alert",
         heading: "If you cry, you know who to call 😊",
-        body: "Please stop keeping heavy things bottled up inside yourself. Let it out—be Rondru, be Akdu, be my fav headache—and just call me.\n\nThis time we hold on gently with trust—as BMW & Fakir—and I’m right here whenever you need me 🫶🏻",
+        body: "Please stop keeping heavy things bottled up inside yourself. Let it out, be Rondru, be Akdu, be my fav headache, and just call me.\n\nStay strong just like you always do, and please don’t ever think I don’t care. I will always need you, and this time we hold on gently with trust as BMW & Fakir 🫶🏻",
         sign: "On call whenever you say 4, 3, 2, 1 📞"
       }
     ];
 
     const POLAROIDS = [
-      { emoji: "🐥", imageUrl: "", caption: "Favourite human 🐥", note: "Always the brightest energy in every room." },
+      { emoji: "🐥", imageUrl: "", caption: "Always my Pretty-fect Girl 🐥", note: "Always the brightest energy in every room." },
       { emoji: "🎈", imageUrl: "", caption: "Core memories ✨", note: "Laughing until we couldn't breathe." },
       { emoji: "📞", imageUrl: "", caption: "Endless calls 🫶🏻", note: "Every ordinary day feels better with you around." },
-      { emoji: "🩺", imageUrl: "", caption: "Dr. Mimansha • 20!", note: "So proud of everything you are becoming." }
+      { emoji: "🩺", imageUrl: "", caption: "MBBS • Class of 2026!", note: "So proud of everything you are becoming." }
     ];
 
     const BIRTHDAY_LETTER = {
       eyebrow: "For My Fav Headache • 20",
       heading: "HAPPIE BIRTHDAY FAKIR 🎈",
-      body: "Hope you always keep smiling with that big dimple on your face, and slowly move on from all the things you keep bottled up inside yourself. May you become the person who always makes everyone—and obviously me—so proud. You always have my ashirwaad ✨🫷🏻, and I pray you get every single thing you deserve and everything on your wishlist 🧿\n\nTo my Rondru, Chepti, Sar Dard, Fhaatu, Muhh Fulne Waali, Akdu, Mimansha Kuldeep—and everything in between—you will always be my fav headache.\n\nWishing you a happpppppieeeeee birthday, Mimansha! Wishing you all the happiness you’ve always deserved—aur bhagwan tumhe phool dene wala bhi de, aur phool ki tarah rakhne wala bhi de 🌷\n\nAnd at the end, I pray with everything in me that you win this time—NEET 2026 is yours, because this time you really need this. Seeing you win is also a win for me 🎈\n\nKeep smiling a little wider 🤞🏻—pyaari lagti hai. And if you ever cry, you know who to call 😊\n\nYou’ve already learned so many lessons from past mistakes, and today even if you wanted to, you can’t go back and fix what happened there—so it’s better to let the past go, live in the right moment, and focus on the bond we have right now. This time let’s hold on much tighter and never let go—not as Bhavishya and Mimansha, just as BMW & Fakir, holding each other gently with trust.\n\nOur friendship means so much to me 🫶🏻",
+      body: "Hope you always keep smiling with that big dimple on your face, and slowly move on from all the things you keep bottled up inside yourself. May you become the person who always makes everyone, and obviously me, so proud. You always have my ashirwaad ✨🫷🏻, and I pray you get every single thing you deserve and everything on your wishlist 🧿\n\nTo my Rondru, Chepti, Sar Dard, Fhaatu, Muhh Fulne Waali, Akdu, Mimansha Kuldeep, always my Pretty-fect Girl, you will always be my fav headache.\n\nWishing you a happpppppieeeeee birthday, Mimansha! Wishing you all the happiness you’ve always deserved, aur bhagwan tumhe phool dene wala bhi de, aur phool ki tarah rakhne wala bhi de 🌷\n\nEven if you don’t consider me anything, for me you are always my #1. I am always proud of youhh for everything you are, and I will always pray for youhh. Stay strong just like you always do, and please don’t ever think I don’t care. I will always need you 🫶🏻\n\nAnd at the end, I pray with everything in me that you win this time. NEET 2026 is yours, because this time you really need this. Seeing you win is also a win for me 🎈\n\nKeep smiling a little wider 🤞🏻 pyaari lagti hai. And if you ever cry, you know who to call 😊\n\nYou’ve already learned so many lessons from past mistakes, and today even if you wanted to, you can’t go back and fix what happened there, so it’s better to let the past go, live in the right moment, and focus on the bond we have right now. This time let’s hold on much tighter and never let go, not as Bhavishya and Mimansha, just as BMW & Fakir, holding each other gently with trust.\n\nOur friendship means so much to me 🫶🏻",
       sign: "Always yours, BMW 🎈🐥"
     };
 
@@ -1284,6 +1503,16 @@
       initPage();
     }
 
+    let manifestCount = 1;
+    let manifestIdx = 0;
+    function triggerManifest(e) {
+      manifestCount++;
+      manifestIdx = (manifestIdx + 1) % MANIFESTATIONS.length;
+      document.getElementById("manifestText").textContent = MANIFESTATIONS[manifestIdx];
+      document.getElementById("manifestCount").textContent = "Manifested " + manifestCount + " times 🧿✨";
+      spawnHearts(e, ["🧿", "🩺", "✨", "🎈"]);
+    }
+
     let moodIndex = -1;
     let counting = false;
 
@@ -1308,13 +1537,13 @@
           replyEl.textContent = FAKIR_MOODS[moodIndex].reply;
           btn.textContent = "Tap again • 4, 3, 2, 1 🫶🏻";
           counting = false;
-          spawnHearts(e);
+          spawnHearts(e, ["🐥", "🫶🏻", "🎈", "✨"]);
         }
       }, 260);
     }
 
-    function spawnHearts(e) {
-      const icons = ["🐥", "🫶🏻", "🎈", "✨"];
+    function spawnHearts(e, customIcons) {
+      const icons = customIcons || ["🐥", "🫶🏻", "🎈", "✨"];
       const baseX = e && e.clientX ? e.clientX : window.innerWidth / 2;
       const baseY = e && e.clientY ? e.clientY : window.innerHeight / 2;
       for (let i = 0; i < 10; i++) {
