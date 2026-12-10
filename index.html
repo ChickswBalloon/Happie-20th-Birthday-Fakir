@@ -444,8 +444,8 @@
     .mood-reply { font-size: 0.92rem; color: var(--muted); }
 
     .remind-wrap {
-      margin-top: 34px;
-      padding-top: 26px;
+      margin-top: 30px;
+      padding-top: 24px;
       border-top: 1px solid var(--line);
     }
 
@@ -466,6 +466,12 @@
       font-size: 0.84rem;
       padding: 8px 16px;
       border-radius: 999px;
+    }
+    .remind-pill.highlight {
+      background: #FCECEF;
+      border-color: var(--blush-deep);
+      color: var(--rose-ink);
+      font-weight: 500;
     }
 
     .voucher-grid {
@@ -827,7 +833,7 @@
       background: #FFFDF9;
       border: 1px solid var(--line);
       border-radius: 24px;
-      max-width: 520px;
+      max-width: 540px;
       width: 100%;
       max-height: 85vh;
       overflow-y: auto;
@@ -868,7 +874,7 @@
     }
 
     .letter-body {
-      font-size: 0.97rem;
+      font-size: 0.96rem;
       line-height: 1.85;
       color: var(--ink);
       white-space: pre-line;
@@ -933,7 +939,7 @@
     <div class="quote-card">
       <div class="quote-mark">✦</div>
       <div class="quote-text">“If life ever gives me another chance to be your best friend again, I’d say yes without a single thought—every single time.”</div>
-      <div class="quote-sub">Always Your Best Friend • 🐥🫶🏻</div>
+      <div class="quote-sub">Always Your Best Friend • BMW &amp; Fakir 🫶🏻</div>
     </div>
   </section>
 
@@ -966,7 +972,7 @@
         </div>
         <div class="rx-item" onclick="this.classList.toggle('taken')">
           <div class="rx-check">✓</div>
-          <div class="rx-dose">Endless Bherrryy Good days</div>
+          <div class="rx-dose">NEET 2026 Victory &amp; endless Bherrryy Good days</div>
         </div>
       </div>
     </div>
@@ -976,12 +982,26 @@
     <div class="mood-box">
       <div class="section-eyebrow">Fakir’s Iconic Dictionary</div>
       <h2 style="font-family:'Cormorant Garamond',Georgia,serif; font-size:clamp(2.1rem,5vw,2.9rem); margin-bottom:8px;">Counting… 4, 3, 2, 1 🫶🏻</h2>
-      <p style="color:var(--muted); font-size:0.94rem; margin-bottom:22px;">Tap the button to count down and reveal one of your classic moods.</p>
+      <p style="color:var(--muted); font-size:0.94rem; margin-bottom:22px;">Tap the button to count down and reveal one of your classic moods &amp; titles.</p>
       <button class="countdown-btn" id="countdownBtn" onclick="triggerCountdown(event)">Tap for 4, 3, 2, 1 🫶🏻</button>
       <div class="mood-stage">
-        <div class="mood-phrase" id="moodPhrase">“Bherrryy Good” ✨</div>
-        <div class="mood-reply" id="moodReply">Tap the button above to cycle through all your iconic lines!</div>
+        <div class="mood-phrase" id="moodPhrase">“My Fav Headache” 🤕✨</div>
+        <div class="mood-reply" id="moodReply">Tap the button above to cycle through all your iconic names &amp; lines!</div>
       </div>
+
+      <div class="remind-wrap">
+        <div class="remind-label">All Her Official Titles (My Fav Headache Edition)</div>
+        <div class="pill-cloud">
+          <span class="remind-pill highlight">Rondru 🥺</span>
+          <span class="remind-pill highlight">Chepti 🐥</span>
+          <span class="remind-pill highlight">Sar Dard (My Fav Headache) 🤕</span>
+          <span class="remind-pill highlight">Fhaatu 🫣</span>
+          <span class="remind-pill highlight">Muhh Fulne Waali 🐡</span>
+          <span class="remind-pill highlight">Akdu 😤</span>
+          <span class="remind-pill highlight">Dr. Mimansha Kuldeep 🩺🎈</span>
+        </div>
+      </div>
+
       <div class="remind-wrap">
         <div class="remind-label">Things That Instantly Remind Me About You</div>
         <div class="pill-cloud">
@@ -990,7 +1010,7 @@
           <span class="remind-pill">An empty passenger seat 🚗</span>
           <span class="remind-pill">Hearing “Bherrryy Good” ✨</span>
           <span class="remind-pill">Counting 4, 3, 2, 1 🫶🏻</span>
-          <span class="remind-pill">Late-night chugali calls 📞</span>
+          <span class="remind-pill">That big dimple smile 😊</span>
         </div>
       </div>
     </div>
@@ -1024,8 +1044,8 @@
       </p>
       <button class="sign-btn" id="signBtn" onclick="signContract()">Tap to Sign ✦</button>
       <div class="signature-box" id="signatureBox">
-        <div class="signature-script">Signed: Dr. Mimansha Kuldeep 🐥</div>
-        <div style="font-size:0.75rem; color:var(--muted); margin-top:4px;">Locked in for forever • Zero cancellations allowed 🫶🏻</div>
+        <div class="signature-script">Signed: Fakir (Dr. Mimansha Kuldeep) 🐥</div>
+        <div style="font-size:0.75rem; color:var(--muted); margin-top:4px;">Locked in for forever • BMW &amp; Fakir 🫶🏻</div>
       </div>
     </div>
   </section>
@@ -1067,16 +1087,16 @@
   </section>
 
   <footer>
-    Made with love for Dr. Mimansha's 20th • Bherrryy Good Year Ahead 🎈🐥
+    Made with love for Fakir's 20th • Always BMW &amp; Fakir 🎈🐥🫶🏻
   </footer>
 
   <div class="modal-backdrop" id="letterModal" onclick="closeModalOnBackdrop(event, 'letterModal')">
     <div class="letter-paper">
       <button class="close-modal" onclick="closeModal('letterModal')">✕</button>
       <div class="letter-date" id="modalEyebrow">Happie 20th Birthday</div>
-      <h3 id="letterHeading">Dearest Fakir 🐥,</h3>
+      <h3 id="letterHeading">HAPPIE BIRTHDAY FAKIR 🎈</h3>
       <div class="letter-body" id="letterBody"></div>
-      <div class="letter-sign" id="letterSign">Forever cheering you on 🎈🐥</div>
+      <div class="letter-sign" id="letterSign">Always yours, BMW 🫶🏻</div>
     </div>
   </div>
 
@@ -1118,15 +1138,13 @@
     ];
 
     const FAKIR_MOODS = [
-      { phrase: "“Rondruuu” 🥺", reply: "And yet I’m still handing you tissues and listening to the whole story 🐥" },
-      { phrase: "“Chidchidiii” 😤", reply: "Cute even when annoyed—10/10 entertainment every single time ✨" },
-      { phrase: "“Muhhh bana lo” 🙄", reply: "Signature face activated, still my favourite human 🫶🏻" },
-      { phrase: "“Muhh fula lo” 🐡", reply: "Maximum puffiness achieved—now tell me everything on call 📞" },
-      { phrase: "“Gussaa aarh merko” 🔥", reply: "Danger zone! Deploying snacks, passenger-seat privileges & chugali immediately." },
-      { phrase: "“Maar dungi” 👊🏻", reply: "Empty threat #4,321—we both know you’re actually a softie 🐥" },
-      { phrase: "“Bhaaggg” 🏃🏻‍♀️", reply: "Translation: “Don’t go anywhere, stay on the call and listen to me” 🎈" },
-      { phrase: "“Chup” 🤫", reply: "Paused for 2 seconds before continuing the exact same story 😂" },
-      { phrase: "“Idc” 💅🏻", reply: "The biggest lie ever told—you care the most and that’s why you’re the best 🌷" }
+      { phrase: "“Rondru” 🥺", reply: "Certified emotional baby who still acts tough—and if you ever cry, you already know who to call 😊" },
+      { phrase: "“Chepti” 🐥", reply: "Forever glued to my life with zero escape—stuck with each other for good 🫶🏻" },
+      { phrase: "“Sar Dard • My Fav Headache” 🤕", reply: "The only headache I’d happily deal with every single day without complaining ✨" },
+      { phrase: "“Fhaatu” 🫣", reply: "Scaredy-cat over everything, brave only when picking arguments with me 😂" },
+      { phrase: "“Muhh Fulne Waali” 🐡", reply: "World champion at puffing her cheeks in 0.2 seconds—still pyaari lagti hai 🌷" },
+      { phrase: "“Akdu” 😤", reply: "Full attitude on the outside, 100% softie on the inside 🐥" },
+      { phrase: "“Dr. Mimansha Kuldeep” 🩺🎈", reply: "Future doctor, NEET 2026 winner in the making, and the girl who’s going to make everyone so proud ✨" }
     ];
 
     const VOUCHERS = [
@@ -1155,10 +1173,10 @@
     const OPEN_WHEN_NOTES = [
       {
         icon: "🩺",
-        label: "Open when med / college stress hits",
-        eyebrow: "Open When • Study & Med Stress",
-        heading: "Take a breath, Dr. Mimansha 🩺",
-        body: "Pause for five minutes, drink a glass of water, and remind yourself how far you’ve already come.\n\nYou’ve survived 100% of your hardest study days so far, and you are going to make an incredible doctor. Close the books for a quick break and call me if you need to rant—no pressure, no overthinking.",
+        label: "Open when NEET 2026 / study stress hits",
+        eyebrow: "Open When • NEET 2026 & Med Stress",
+        heading: "You’re going to win this time, Dr. Mimansha 🩺",
+        body: "Pause for five minutes, take a deep breath, and remember how hard you’ve worked for this.\n\nMore than anything, I pray you win this time—NEET 2026 is yours, because this time you truly need this and you deserve every bit of it. Seeing you win will always feel like a win for me too 🎈\n\nYou always have my ashirwaad ✨🫷🏻 Close the books for a quick break and call me whenever you need to rant.",
         sign: "Always rooting for you 🐥"
       },
       {
@@ -1166,15 +1184,15 @@
         label: "Open when you need a reminder of how proud I am of you",
         eyebrow: "Open When • You Need a Reminder",
         heading: "Always and forever my fakir 🎈",
-        body: "Always and forever my fakir 🎈 I will always clap the loudest so you can’t hear who doesn’t.\n\nNo matter how big the room gets or how tough a day feels, you will always have someone in your corner celebrating every tiny step and every huge milestone with you.",
+        body: "Always and forever my fakir 🎈 I will always clap the loudest so you can’t hear who doesn’t.\n\nYou are going to become the person who makes everyone—and obviously me—so proud. Keep smiling with that big dimple on your face, pyaari lagti hai 🤞🏻",
         sign: "Clapping the loudest, forever 🫶🏻"
       },
       {
-        icon: "🐥",
-        label: "Open when you’re feeling ‘Rondruuu’ or ‘Chidchidiii’",
+        icon: "😊",
+        label: "Open when you’re feeling low or want to cry",
         eyebrow: "Open When • Bad Mood Alert",
-        heading: "Okay, muhh fula lo for two minutes 🐥",
-        body: "Let it all out—say “gussaa aarh merko”, say “bhaaggg”, say “idc”—and then dial my number.\n\nWhether you need distraction, terrible jokes, or a full chugali session to fix your mood, you never have to carry a rough day alone.",
+        heading: "If you cry, you know who to call 😊",
+        body: "Please stop keeping heavy things bottled up inside yourself. Let it out—be Rondru, be Akdu, be my fav headache—and just call me.\n\nThis time we hold on gently with trust—as BMW & Fakir—and I’m right here whenever you need me 🫶🏻",
         sign: "On call whenever you say 4, 3, 2, 1 📞"
       }
     ];
@@ -1187,10 +1205,10 @@
     ];
 
     const BIRTHDAY_LETTER = {
-      eyebrow: "Happie 20th Birthday",
-      heading: "Dearest Fakir 🐥,",
-      body: "Happie 20th Birthday, Dr. Mimansha!\n\nWelcome to your twenties. I wanted to build a tiny, cozy space filled with our little inside jokes and favourite rituals just to remind you how genuinely special you are.\n\nFrom reserving the passenger seat to endless calls, crazy tea, and chugali sessions, thank you for making every ordinary day feel lighter and happier. If life ever gives me another chance to be your best friend again, I’d say yes without a single thought.\n\nAlways and forever my fakir 🎈 I will always clap the loudest so you can’t hear who doesn’t.\n\n4, 3, 2, 1 🫶🏻 — here’s to a Bherrryy Good year ahead!",
-      sign: "Forever cheering you on 🎈🐥"
+      eyebrow: "For My Fav Headache • 20",
+      heading: "HAPPIE BIRTHDAY FAKIR 🎈",
+      body: "Hope you always keep smiling with that big dimple on your face, and slowly move on from all the things you keep bottled up inside yourself. May you become the person who always makes everyone—and obviously me—so proud. You always have my ashirwaad ✨🫷🏻, and I pray you get every single thing you deserve and everything on your wishlist 🧿\n\nTo my Rondru, Chepti, Sar Dard, Fhaatu, Muhh Fulne Waali, Akdu, Mimansha Kuldeep—and everything in between—you will always be my fav headache.\n\nWishing you a happpppppieeeeee birthday, Mimansha! Wishing you all the happiness you’ve always deserved—aur bhagwan tumhe phool dene wala bhi de, aur phool ki tarah rakhne wala bhi de 🌷\n\nAnd at the end, I pray with everything in me that you win this time—NEET 2026 is yours, because this time you really need this. Seeing you win is also a win for me 🎈\n\nKeep smiling a little wider 🤞🏻—pyaari lagti hai. And if you ever cry, you know who to call 😊\n\nYou’ve already learned so many lessons from past mistakes, and today even if you wanted to, you can’t go back and fix what happened there—so it’s better to let the past go, live in the right moment, and focus on the bond we have right now. This time let’s hold on much tighter and never let go—not as Bhavishya and Mimansha, just as BMW & Fakir, holding each other gently with trust.\n\nOur friendship means so much to me 🫶🏻",
+      sign: "Always yours, BMW 🎈🐥"
     };
 
     function initPage() {
